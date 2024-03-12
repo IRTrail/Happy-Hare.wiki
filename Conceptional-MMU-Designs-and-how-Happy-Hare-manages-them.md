@@ -2,7 +2,7 @@ Basic MMU types supported by Happy Hare and the function of sensors.
 
 <br>
 
-## ![#f03c15](/doc/f03c15.png) ![#c5f015](/doc/c5f015.png) ![#1589F0](/doc/1589F0.png) Type-A
+![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Type-A
 
 <img src="/doc/conceptual/typeA_mmu.png" width="700" alt="Type A MMU">
 
@@ -55,7 +55,7 @@ Complete set of default Happy Hare endstops and filament sensors:<br>
 
 <br>
 
-## ![#f03c15](/doc/f03c15.png) ![#c5f015](/doc/c5f015.png) ![#1589F0](/doc/1589F0.png) Type-B
+## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Type-B
 
 <img src="/doc/conceptual/typeB_mmu.png" width="700" alt="Type B MMU">
 
@@ -67,7 +67,7 @@ _Current State: Currently support is coded but multiple filament driver steppers
 
 <br>
 
-## ![#f03c15](/doc/f03c15.png) ![#c5f015](/doc/c5f015.png) ![#1589F0](/doc/1589F0.png) Type-C
+## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Type-C
 
 <img src="/doc/conceptual/typeC_mmu.png" width="700" alt="Type C MMU">
 
