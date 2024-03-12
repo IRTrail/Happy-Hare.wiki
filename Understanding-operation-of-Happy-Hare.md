@@ -69,7 +69,7 @@ Gate #8(*) -> T8, Status: Available, Material: ABS, Color: black, SpoolID: 9
 
 Let's run through these section-by-section
 
-### Basic State Information
+### ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Basic State Information
 The first section reports the current operational health of the MMU. Here we have a ERCF v1.1 MMU with springy and binky modifications running Happy Hare v2.4 and operating 9 gates. The MMU is operational meaning that it is not disabled (`MMU ENABLE=0`). The current servo position and encoder reading (if fitted) is shown. The print state refects what the MMU is doing relative to a print. If not printing it is most likey to be 'idle' but here the unit has just been 'initialized' either by booting it up or though one of the reset commands (e.g. `MMU_RESET`). As indicated in the text graphic later and the subsequently explained tool-to-gate map, T0 is selected on the expected gate #0.  Finally the gear or filament drive stepper is not currently synchronized to the extruder and is at 100% of its configured current.
 
 ```
@@ -79,7 +79,7 @@ Print state is INITIALIZED. Selector is HOMED. Tool T0 selected on gate #0
 Gear stepper is at 100% and is not synced to extruder
 ```
 
-### Load Sequence
+### ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Load Sequence
 The filament loading sequence is modified entirely through settings in `mmu_parameters.cfg`.  Those settings are transcribed here in english. Your description will likely be different - they are many ways Happy Hare can be configured.  Basically there are three stages to loading: (1) filament is loaded into the gate to the start of the bowden using some reference sensor; (2) the filament is moved to the end of the bowden, often as quickly as possible; (3) the filament is loaded into the extruder and to the nozzle as accurately as possible. It is this last stage that is the most complex and typically envolves establishing a homing point as close as possible to the nozzle.  The goal is to get the filament to align exactly at the nozzle without oozing, ready to continue printing.
 
 ```
@@ -89,7 +89,7 @@ Load Sequence
 - Extruder loads (synced) by homing a maximum of 50.0mm ('toolhead_homing_max') to TOOLHEAD SENSOR before moving the last 62.0mm ('toolhead_sensor_to_nozzle') to the nozzle
 ```
 
-### Unload Sequence
+### ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Unload Sequence
 Similar to loading the sequence is also modified through parameters in `mmu_parameters.cfg`. Unloading is also more complex and error prone. There are four stages to unloading: (1) a tip is formed at the end of the filament either through a rapid sequence of movements manipulating the molten plastic into a spear like tip or through filament cutting. The procedure can optionally be controlled by the slicer when in print but also (and has to be) controlled by Happy Hare when not printing. The procedure is so nuanced that it is externalized through a gcode-macro. Separate macros are provided for tip forming and cutting; (2) extruder unloads the filament using the best avilable sensors and gear/extruder motor synchronization to ensure that the filament exits the extruder grip, but no more than necessary; (3) the bowden is unloaded (shown here with an optional encoder validate safety move) in a fast movement to a point just prior to the gate homing point; (4) where it homes and then is stored at a precise predetermined location.
 
 ```
@@ -100,7 +100,7 @@ Unload Sequence
 - Filament is stored by homing a maximum of 70.0mm ('gate_homing_max') to ENCODER and parking 23.0mm ('gate_parking_distance') in the gate
 ```
 
-### Feature and Sensor status
+### ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Feature and Sensor status
 This section lists the configuration of the majority of Happy Hare features and the status and availability of various sensors
 
 ```
@@ -112,7 +112,7 @@ SpoolMan is ENABLED. Sensors: TOOLHEAD (Empty), MMU_GATE (Disabled), EXTRUDER (D
 Logging: Console 1(INFO), Logfile 4(STEPPER), Visual 2(SHORT), Statistics 1(ON)
 ```
 
-### Representation of MMU gates and filament position
+### ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Representation of MMU gates and filament position
 The text graphic representation is probably already familiar.  It depicts each of the physical gates of your MMU, the (logical) tools that is supported by that gate as well as the availability of filament and currently selected tool/gate.  The availablity symbols are: `B` filament is available from buffer, `S` filament is available by tugging on the spool, `.` gate is empty and `?` which means Happy Hare isn't sure about the status. Note that the availability of pre-gate sensors as well as use will allow Happy Hare to fill in the gaps over time.
 
 The filament position graphic shows various sensors along the filament path, the current direction and an approximation of the filament location.  The distance measurement is generally the distance from the gate "endstop" for loading and from the nozzle for unloading.
@@ -126,7 +126,7 @@ Selct: | * |-------------------------------- T0
 MMU [T0] >.. [En] ....... [Ex] .. [Ts] .. [Nz] UNLOADED 0.0mm (e:0.0mm)
 ```
 
-### Tool/Gate Mapping
+### ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Tool/Gate Mapping
 This is described in detail under the `MMU_REMAP_TTG` command but depicts from which gate filament is loaded when a particular tool is loaded with the `Tx` command. The `*`/`?`/` ` repeats the availability of filament in that gate.  The groups are supported by the EndlessSpool feature: if the filament runs out on the currently mapped gate, the tool will automatically be mapped to the next gate in the group that contains filament (all features and M220/M221 overrides will be carried forward because this is made to appear and the same tool).  The Tool to Gate map or TTG and EndlessSpool are powerful features that allow you to run print jobs without wondering if you have enough filament to finish or allow you to reprint using gcode that was created when spools were loaded in a different order.
 
 ```
@@ -142,7 +142,7 @@ T7 -> Gate #7( ) Group_4: 7( )
 T8 -> Gate #8(*) Group_1: 8(*) > 1( ) > 3(?)
 ```
 
-### Gate Map
+### ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Gate Map
 Finally this section depicts what Happy Hare calls the gate map. Each gate can have configured information about what is loaded (technically it can have information even if the gate is currently empty). This information used in various features and UI visualization but also is available to you via `printer.mmu.*` printer variables for use in your custom gocde.
 
 The gate map currently consists of: (1) availability of filament, (2) filament material type, (3) filament color in W3C color name or in RGB format, (4) the spoolman spool ID.  If spoolman is enabled the material and color is automatically retrieved from the spoolman database. Note a direct way to manipulate the gate map is via the `MMU_GATE_MAP` command.
