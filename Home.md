@@ -12,6 +12,7 @@ The Wiki is organized to be as organic in nature as possible. The goal is to hel
 - *Here could be a bulleted list of links to the popular MMUs which HH supports*  
 
 General overview of the configuration and setup process:
+```mermaid
 flowchart  LR
 	A[Fully Built ERCF]  -->  B
 	B(Software Installation)  -->  C
@@ -26,3 +27,4 @@ flowchart  LR
 	H(Blobifier)
 	I(EREC)
 	J(Customization)
+```
