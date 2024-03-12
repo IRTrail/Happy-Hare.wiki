@@ -15,12 +15,12 @@ General overview of the configuration and setup process:
 ```mermaid
 flowchart  LR
 	A[Fully Built ERCF]  -->  B
-	B([Software Installation](https://github.com/moggieuk/Happy-Hare/tree/main?tab=readme-ov-file#---installation))  -->  C
+	B(Software Installation)  -->  C
 	C(Configuration Files Setup)  -->  D
-	D([Hardware Calibration](https://github.com/moggieuk/Happy-Hare/blob/main/doc/hardware_config.md))  -->  E
-	E([Slicer Setup](https://github.com/moggieuk/Happy-Hare/blob/main/doc/slicer_setup.md))  -->  F
+	D(Hardware Calibration)  -->  E
+	E(Slicer Setup)  -->  F
 	F(Final Setup)  -->  G(Process Tuning)
 	F  -->  H(Blobifier)
 	F  -->  I(EREC)
-	F  -->  J([Macro Customization](https://github.com/moggieuk/Happy-Hare/blob/main/doc/macro_customization.md))
-	```
+	F  -->  J(Customization)	
+```
