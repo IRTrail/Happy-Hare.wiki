@@ -1,4 +1,3 @@
-
 # Happy Hare Wiki
 <p align="center">
   <img src="https://github.com/moggieuk/Happy-Hare/blob/main/doc/happy_hare_logo.jpg" alt='Happy Hare KlipperScreen' width='30%'>
@@ -24,3 +23,4 @@ flowchart  LR
 	F  -->  I(EREC)
 	F  -->  J(Customization)	
 ```
+On the right of the page is an index of pages for each step in the process. Navigate to them for a breakout description of the step and instructions to accomplish each step.
