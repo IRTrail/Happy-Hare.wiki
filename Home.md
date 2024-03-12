@@ -1,3 +1,4 @@
+
 # Happy Hare Wiki
 <p align="center">
   <img src="https://github.com/moggieuk/Happy-Hare/blob/main/doc/happy_hare_logo.jpg" alt='Happy Hare KlipperScreen' width='30%'>
@@ -8,5 +9,20 @@
 This wiki serves to provide a logical set of instructions and FAQs to help you delve into the wonderful world of multi-material printing controlled by the extensive software suite Happy Hare.
 ### Organization
 The Wiki is organized to be as organic in nature as possible. The goal is to help you go step by step from having the MMU hardware built to a fully functioning setup. Since Happy Hare is intended to work for multiple MMUs, please consult the respective resources for hardware sourcing, building, and printed parts requirements.
-- *Here could be a bulleted list of links to the popular MMUs which HH supports*
+- *Here could be a bulleted list of links to the popular MMUs which HH supports*  
+
 General overview of the configuration and setup process:
+flowchart  LR
+	A[Fully Built ERCF]  -->  B
+	B(Software Installation)  -->  C
+	C(Configuration Files Setup)  -->  D
+	D(Hardware Calibration)  -->  E
+	E(Slicer Setup)  -->  F
+	F(Final Setup)  -->  G
+	F  -->  H
+	F  -->  I
+	F  -->  J
+	G(Process Tuning)
+	H(Blobifier)
+	I(EREC)
+	J(Customization)
