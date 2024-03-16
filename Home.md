@@ -46,9 +46,9 @@ Basically, the installation proceeds as with any other git based software, indee
 
 The first step is to clone the Happy Hare repository onto your Raspberry Pi. If you're unfamiliar with cloning, it just copies all the data in the git repository to your local computer. Since the Happy Hare git has all the necessay software, we use the `git clone` functionality to pull everything from github to the local computer (the rpi, in most cases of Klipper). So, go ahead and log into your rpi via ssh.
 
-In power shell, and with Mainsail, this will look like this:
-```ssh pi@mainsailos.local```
-Alternatively, you can use your Klipper ip address, which will look something like this:
-``ssh pi@192.168.0.256```
-(You'll need to change the ip address.
+In power shell, and with Mainsail, this will look like this:  
+```ssh pi@mainsailos.local```  
+Alternatively, you can use your Klipper ip address, which will look something like this:  
+``ssh pi@192.168.0.256```  
+(You'll need to change the ip address.)  
 ![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/834e3a13-6b8f-47a4-ae5a-5e4da6716bbf)
