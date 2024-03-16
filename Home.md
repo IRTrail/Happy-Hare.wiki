@@ -1,4 +1,3 @@
-
 # Happy Hare Wiki
 <p align="center">
   <img src="https://github.com/moggieuk/Happy-Hare/blob/main/doc/happy_hare_logo.jpg" alt='Happy Hare KlipperScreen' width='30%'>
@@ -51,7 +50,9 @@ The first step is to clone the Happy Hare repository onto your Raspberry Pi. If 
 
 In power shell, and with Mainsail, this will look like this:  
 ```ssh pi@mainsailos.local```  
-##### You will notice in the following pictures the bash prompt is `pi@brokkr:~`. Yours won't look like that. It will be `pi@<hostname.:~` where the hostname is likely "mainsailos" or the ip address. No need to worry. I have more than one printer running Klipper, so I had to change the name to keep them separate.
+
+ - *You will notice in the following pictures the bash prompt is `pi@brokkr:~`. Yours won't look like that. It will be `pi@<hostname.:~` where the hostname is likely "mainsailos" or the ip address. No need to worry. I have more than one printer running Klipper, so I had to change the name to keep them separate.*
+
 Alternatively, you can use your Klipper ip address, which will look something like this:  
 ```ssh pi@192.168.0.256```  
 (You'll need to change the ip address.)  
@@ -74,7 +75,8 @@ Here is a picture of the previous steps successfully performed:
 
 Finally, you'll install Happy Hare using a bash script which contains all the commands necessary to install Happy Hare:  
 ```./install.sh -i```  
-##### Here, we're using the `-i` switch (switch is more Linux Geek for "option") to activate an interactive install. This will help guide you through setting most basic options for your MMU. This is generally only needed for the first install. Upgrading can be done by `./install.sh` with no switches.  
+
+ - *Here, we're using the `-i` switch (switch is more Linux Geek for "option") to activate an interactive install. This will help guide you through setting most basic options for your MMU. This is generally only needed for the first install. Upgrading can be done by `./install.sh` with no switches.*   
 
 You'll be asked a series of questions pertaining to your hardware and options.
 1.  First is the type of MMU. Choose from the list. The options will from here out based on what you choose.
