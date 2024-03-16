@@ -134,5 +134,5 @@ Enter the correct number of gates for your ERCF.
 From here, Happy Hare will install itself with the options you've selected. You should have a nice little report that Happy Hare is ready:  
 ![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/f3adbaab-618a-4948-9470-b50a7105411b) 
 
-Now, you have Happy Hare installed on your rpi. Feels good, doesn't it?
+Now, you have Happy Hare installed on your rpi. Feels good, doesn't it?  
 ![feel_good_kitty](https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fmedia.giphy.com%2Fmedia%2FOHS0O0rLKg9vq%2Fgiphy.gif&f=1&nofb=1&ipt=b54551ebf58b81ed62210f2070778e0c1ed17aa85a443f2f960eed73283c38b2&ipo=images)
