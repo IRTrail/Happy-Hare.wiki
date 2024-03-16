@@ -69,6 +69,6 @@ _Current State: Currently support is coded but multiple filament driver steppers
 
 ## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Type-C
 
-<img src="[/doc/conceptual/typeC_mmu.png](https://github.com/moggieuk/Happy-Hare/blob/main/doc/conceptual/typeC_mmu.png)" width="700" alt="Type C MMU">
+<img src="https://github.com/moggieuk/Happy-Hare/blob/main/doc/conceptual/typeC_mmu.png" width="700" alt="Type C MMU">
 
 The type is more theoretical at this point - I'm not aware of any designs that take this approach.  It would eliminate the gate limitations of a filament "combiner" to allow for large gate arrays and thus simplify the controlling logic. It still suffers from the need for a large number of stepper motors.
