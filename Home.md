@@ -57,8 +57,10 @@ Alternatively, you can use your Klipper ip address, which will look something li
 ![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/834e3a13-6b8f-47a4-ae5a-5e4da6716bbf)
 
 From there, you're going to clone Happy Hare software to your rpi:  
-```cd ~
-git clone https://github.com/moggieuk/Happy-Hare.git```  
+```
+cd ~
+git clone https://github.com/moggieuk/Happy-Hare.git
+```  
 (it's ok to click the copy icon and right click in the ssh terminal to paste or just type it out if you want.)  
 Let that finish. It should only take a few seconds, and you'll now have your very own copy of Happy Hare stored on your rpi!
 <p><img src="https://www.icegif.com/wp-content/uploads/2023/07/icegif-431.gif" alt="YESSS" width="110" height="102" /></p>  
