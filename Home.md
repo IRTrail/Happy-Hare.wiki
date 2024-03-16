@@ -38,14 +38,17 @@ This is just a list of some common terms that are thrown around the 3D printing 
 
 This section deals with installing Happy Hare to the host computer (most commonly the Raspberry Pi).
 
-#### First, let's take a moment to understand what Happy Hare is and gain a basic understanding of how it works.
+### Understanding how Happy Hare workks
+First, let's take a moment to understand what Happy Hare is and gain a basic understanding of how it works.
 Happy Hare software is modular in nature and works as a "["State Machine"](https://en.wikipedia.org/wiki/Finite-state_machine)" in that it manages the state of the MMU and the transitions between states. This means that most parameters can be changed during runtime, or if you will, while in operation.  
 
 If you're not a software and automation expert, you can think of Happy Hare as a browser plugin and Klipper as the browser. Just like Chrome, Edge, et. al. functionality can be expanded with plugins, Happy Hare expands the functionality of Klipper. In the same way that an ad blocker doesn't change how the browser works internally, but filters out annoyances buy __changing the state__ of the data the browser uses, Happy Hare works with Klipper to change the state of the ERCF hardware. That's the basic idea of how Happy Hare works.
 
-#### Let's install the software now.
+### Software installation
+Let's install the software now.
 Basically, the installation proceeds as with any other git based software, indeed like Klipper itsself.
 
+#### Clone Happy Hare
 The first step is to clone the Happy Hare repository onto your Raspberry Pi. If you're unfamiliar with cloning, it just copies all the data in the git repository to your local computer. Since the Happy Hare git has all the necessay software, we use the `git clone` functionality to pull everything from github to the local computer (the rpi, in most cases of Klipper). So, go ahead and log into your rpi via ssh.
 
 In power shell, and with Mainsail, this will look like this:  
@@ -67,6 +70,7 @@ git clone https://github.com/moggieuk/Happy-Hare.git
 Let that finish. It should only take a few seconds, and you'll now have your very own copy of Happy Hare stored on your rpi!
 <p><img src="https://www.icegif.com/wp-content/uploads/2023/07/icegif-431.gif" alt="YESSS" width="110" height="102" /></p>  
 
+#### Install Happy Hare Software
 Now, you're going to change to the Happy Hare directory using the `cd` command (`cd` is Linux Geek for "change directory"):  
 ```cd Happy-Hare```  
 
