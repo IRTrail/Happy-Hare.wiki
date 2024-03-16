@@ -4,7 +4,7 @@ Basic MMU types supported by Happy Hare and the function of sensors.
 
 ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Type-A
 
-<img src="/doc/conceptual/typeA_mmu.png" width="700" alt="Type A MMU">
+<img src="https://github.com/moggieuk/Happy-Hare/raw/main/doc/conceptual/typeA_mmu.png" width="700" alt="Type A MMU">
 
 This is the most common type of MMU used today. The advantage is that it allows for a large number of gates (available filaments) at a low cost because it leverages only two steppers and a servo to complete the selection process. Examples of this design include Voron ERCF and Annex Tradrack.
 
