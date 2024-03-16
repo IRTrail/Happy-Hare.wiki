@@ -1,3 +1,4 @@
+
 # Happy Hare Wiki
 <p align="center">
   <img src="https://github.com/moggieuk/Happy-Hare/blob/main/doc/happy_hare_logo.jpg" alt='Happy Hare KlipperScreen' width='30%'>
@@ -77,48 +78,55 @@ Finally, you'll install Happy Hare using a bash script which contains all the co
 
 You'll be asked a series of questions pertaining to your hardware and options.
 1.  First is the type of MMU. Choose from the list. The options will from here out based on what you choose.
--- ERCF v1.1
---- "stock" ERCF v1.1 (Threaded rods, support blocks between every 3rd gate, etc.)
--- ERCF V2.0
---- This includes the "ThumperBlocs" mod. However, you'll need the "Thicker" ThumperBlocks.
--- Tradrack v1.0
--- Other
---- Custom setup
---- Just basic files you can edit yourself later.
+ERCF v1.1
+    - "stock" ERCF v1.1 (Threaded rods, support blocks between every 3rd gate, etc.) 
+
+    ERCF V2.0
+    - This includes the "ThumperBlocs" mod. However, you'll need the "Thicker" ThumperBlocks.
+
+    Tradrack v1.0
+    Other
+    - Custom setup
+    - Just basic files you can edit yourself later.
+
 ![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/8bb01bc4-13fa-4a47-a45b-0f52184ecce4)  
 
 For this example, we're just going to run through a ERCF V2.O install, as that is the most popular option at the time of this writing.  
 
 2.  You'll be asked if you're using Thumperblocks:
 ![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/7f842c87-0a08-48d1-b5d1-7421fd7e089e)  
-Enter the appropriate answer.
+Enter the appropriate answer.  
+
 3.  Happy Hare installer then asks for the number of gates:
 ![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/32644faf-6c52-4c4b-91f6-63e1db27e512)  
-Enter the correct number of gates for your ERCF.
+Enter the correct number of gates for your ERCF.  
+
 4.  Select the type of control board you have installed:
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/de6ff395-9785-4c5d-9fed-92a48cd119d2)
+![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/de6ff395-9785-4c5d-9fed-92a48cd119d2)  
+
 5. Happy Hare will then attempt to figure out where your control board is. So far, this doesn't work for CANBUS boards.
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/57814902-26cf-47d4-ada7-bee5f2c0eb41)
+![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/57814902-26cf-47d4-ada7-bee5f2c0eb41)  
+
 6.  Decide whether or not to enable Selector Touch operation. This can help with recovery of an error, but is also a bit difficult to get set up properly. It's better to say "no" and get it working after you're more familiar with the ERCF and Happy Hare.
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/17309aee-2980-4184-bc70-9eeca3399aba)
+![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/17309aee-2980-4184-bc70-9eeca3399aba)  
+
 7.  If you have neopixels installed on your ERCF, enable them here:
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/91053e99-1bf6-4ebd-9a75-e2aac326390b)
+![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/91053e99-1bf6-4ebd-9a75-e2aac326390b)  
+
 8.  Select your servo option:
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/f26d3fd0-0fe7-4d11-9f2e-fb66ce02a11c)
+![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/f26d3fd0-0fe7-4d11-9f2e-fb66ce02a11c)  
+
 9.  If you have a reliable encoder, it's probably best to enable clog detection and set it to automatic. This acts like a smart filament sensor and will pause the print if something goes bad with the filament feed.
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/2b0228c4-91cc-4797-b0a7-99ba64c40b16)
+![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/2b0228c4-91cc-4797-b0a7-99ba64c40b16)  
+
 10.  Happy Hare has the capability to map multiple gates to one tool. This allows for "endless spool" operation. When one spool runs out, if you have the same material and color mapped to another gate, it will automatically switch to the other gate and resume printing. If you have an encoder and gate switches, this option is recommended for long prints.
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/25dfd408-1fab-4136-809f-88d6174b18aa)
+![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/25dfd408-1fab-4136-809f-88d6174b18aa)  
+
 11. The last step asks to add the `[include mmu*]` lines to your printer.cfg. ***On initial setup, select yes.*** In the image below, it was set to "no" because Happy Hare is already installed and wasn't needed.
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/27418658-2433-4338-ab9d-38cd7037980d)  
+![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/27418658-2433-4338-ab9d-38cd7037980d)    
 
 From here, Happy Hare will install itself with the options you've selected. You should have a nice little report that Happy Hare is ready:
 ![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/f3adbaab-618a-4948-9470-b50a7105411b) 
 
 Now, you have Happy Hare installed on your rpi. Feels good, doesn't it?
 ![feel_good_kitty](https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fmedia.giphy.com%2Fmedia%2FOHS0O0rLKg9vq%2Fgiphy.gif&f=1&nofb=1&ipt=b54551ebf58b81ed62210f2070778e0c1ed17aa85a443f2f960eed73283c38b2&ipo=images)
-
-
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/aa17528e-c134-4765-9778-f77c0f1fea69)
-
-
