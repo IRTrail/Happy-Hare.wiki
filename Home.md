@@ -102,7 +102,8 @@ Finally, you'll install Happy Hare using a bash script which contains all the co
  - *Here, we're using the `-i` switch (switch is more Linux Geek for "option") to activate an interactive install. This will help guide you through setting most basic options for your MMU. This is generally only needed for the first install. Upgrading can be done by `./install.sh` with no switches.*   
 
 You'll be asked a series of questions pertaining to your hardware and options.
-##### 1.  First is the type of MMU. Choose from the list. The options will from here out based on what you choose:   
+##### 1.  MMU Type:
+Choose from the list. The options will from here out based on what you choose:   
 
 * ERCF v1.1
     - "stock" ERCF v1.1 (Threaded rods, support blocks between every 3rd gate, etc.) 
@@ -118,40 +119,46 @@ You'll be asked a series of questions pertaining to your hardware and options.
 
 For this example, we're just going to run through a ERCF V2.O install, as that is the most popular option at the time of this writing.  
 
-##### 2.  You'll be asked if you're using Thumperblocks:  
+##### 2. Filament Blocks:
+You'll be asked if you're using Thumperblocks.  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/7f842c87-0a08-48d1-b5d1-7421fd7e089e" alt="Initial setip 2 - ThumperBlocks" width="810" height="35" />
 </p>
 Enter the appropriate answer.  
 
-##### 3.  Happy Hare installer then asks for the number of gates:  
+##### 3. Number of Gates:
+Happy Hare installer then asks for the number of gates.  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/32644faf-6c52-4c4b-91f6-63e1db27e512" alt="Initial setup 3 - gates" width="319" height="34" />
 </p>
 Enter the correct number of gates for your ERCF.  
 
-##### 4.  Select the type of control board you have installed:  
+##### 4. Control Board:
+Select the type of control board you have installed.  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/de6ff395-9785-4c5d-9fed-92a48cd119d2" alt="Initial setup 4 - Board Type" width="364" height="131" />
 </p>
 
-##### 5. Happy Hare will then attempt to figure out where your control board is. So far, this doesn't work for CANBUS boards:  
+##### 5. Control Board Address:
+Happy Hare will then attempt to figure out where your control board is. So far, this doesn't work for CANBUS boards.  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/57814902-26cf-47d4-ada7-bee5f2c0eb41" />
 </p>  
 
-##### 6.  Selector touch operation:
+##### 6.  Selector Touch Operation:
 Decide whether or not to enable Selector Touch operation. This can help with recovery of an error, but is also a bit difficult to get set up properly. It's better to say "no" and get it working after you're more familiar with the ERCF and Happy Hare.  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/17309aee-2980-4184-bc70-9eeca3399aba" />
 </p>  
 
-##### 7.  If you have neopixels installed on your ERCF, enable them here:  
+##### 7. LED Options:
+If you have neopixels installed on your ERCF, enable them here.  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/91053e99-1bf6-4ebd-9a75-e2aac326390b" />
 </p>
 
-##### 8.  Select your servo option:  
+##### 8. Servo Options:
+Select your servo option from the list.  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/f26d3fd0-0fe7-4d11-9f2e-fb66ce02a11c" />
 </p>
