@@ -65,13 +65,17 @@ git clone https://github.com/moggieuk/Happy-Hare.git
 ```  
 (it's ok to click the copy icon and right click in the ssh terminal to paste or just type it out if you want.)  
 Let that finish. It should only take a few seconds, and you'll now have your very own copy of Happy Hare stored on your rpi!
-<p><img src="https://www.icegif.com/wp-content/uploads/2023/07/icegif-431.gif" alt="YESSS" width="110" height="102" /></p>  
+<p align="center">
+  <img src="https://www.icegif.com/wp-content/uploads/2023/07/icegif-431.gif" alt="YESSS" width="110" height="102" />
+</p>
 
 Now, you're going to change to the Happy Hare directory using the `cd` command (`cd` is Linux Geek for "change directory"):  
 ```cd Happy-Hare```  
 
 Here is a picture of the previous steps successfully performed:
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/4bd059da-4da3-4b44-9e39-52f87c7aad2c)
+<p align="center">
+  <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/4bd059da-4da3-4b44-9e39-52f87c7aad2c" alt="Successful Steps" width="700" height="347" />
+</p>
 
 Finally, you'll install Happy Hare using a bash script which contains all the commands necessary to install Happy Hare:  
 ```./install.sh -i```  
@@ -91,23 +95,32 @@ ERCF v1.1
     - Custom setup
     - Just basic files you can edit yourself later.  
 
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/8bb01bc4-13fa-4a47-a45b-0f52184ecce4)  
+<p align="center">
+  <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/8bb01bc4-13fa-4a47-a45b-0f52184ecce4" alt="Initial setup 1" width="700" height="347" /></p>  
 
 For this example, we're just going to run through a ERCF V2.O install, as that is the most popular option at the time of this writing.  
 
 2.  You'll be asked if you're using Thumperblocks:  
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/7f842c87-0a08-48d1-b5d1-7421fd7e089e)  
+<p align="center">
+  <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/7f842c87-0a08-48d1-b5d1-7421fd7e089e" alt="Initial setip 2 - ThumperBlocks" width="810" height="35" />
+</p>
 Enter the appropriate answer.  
 
 3.  Happy Hare installer then asks for the number of gates:  
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/32644faf-6c52-4c4b-91f6-63e1db27e512)  
+<p align="center">
+  <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/32644faf-6c52-4c4b-91f6-63e1db27e512" alt="Initial setup 3 - gates" width="319" height="34" />
+</p>
 Enter the correct number of gates for your ERCF.  
 
 4.  Select the type of control board you have installed:  
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/de6ff395-9785-4c5d-9fed-92a48cd119d2)  
+<p align="center">
+  <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/de6ff395-9785-4c5d-9fed-92a48cd119d2" alt="Initial setup 4 - Board Type" width="364" height="131" />
+</p
 
 5. Happy Hare will then attempt to figure out where your control board is. So far, this doesn't work for CANBUS boards:  
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/57814902-26cf-47d4-ada7-bee5f2c0eb41)  
+<p align="center">
+  <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/57814902-26cf-47d4-ada7-bee5f2c0eb41" />
+</p>  
 
 6.  Decide whether or not to enable Selector Touch operation. This can help with recovery of an error, but is also a bit difficult to get set up properly. It's better to say "no" and get it working after you're more familiar with the ERCF and Happy Hare:  
 ![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/17309aee-2980-4184-bc70-9eeca3399aba)  
