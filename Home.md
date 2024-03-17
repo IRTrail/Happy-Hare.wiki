@@ -11,17 +11,21 @@ The Wiki is organized to be as organic in nature as possible. The goal is to hel
 
 #### General overview of the configuration and setup process:
 ```mermaid
-flowchart  LR
-	A[Fully Built ERCF]  -->  B
-	B(Software Installation)  -->  C
-	C(Configuration Files Setup)  -->  D
-	D(Hardware Calibration)  -->  E
-	E(Slicer Setup)  -->  F
-	F(Final Setup)  -->  G(Process Tuning)
-	F  -->  H(Blobifier)
-	F  -->  I(EREC)
-	F  -->  J(Customization)
-        click B "https://github.com/IRTrail/Happy-Hare/wiki#---software-installation" "Software Installation Link"	
+flowchart LR
+    A[Fully Built ERCF] --> B
+    B(Software Installation) --> C
+    C(Configuration Files Setup) --> D
+    D(Hardware Calibration) --> E
+    E(Slicer Setup) --> F
+    F(Final Setup) --> G
+    F --> H
+    F --> I
+    F --> J
+    G(Process Tuning)
+    H(Blobifier)
+    I(EREC)
+    J(Customization)
+    click B "https://github.com/IRTrail/Happy-Hare/wiki#---software-installation" "Software Installation Link"
 ```
 On the right of the page is an index of pages for each step in the process. Navigate to them for a breakout description of the step and instructions to accomplish each step.
 
