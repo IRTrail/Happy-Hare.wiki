@@ -16,7 +16,7 @@ Supported MMU types:
 
 #### General overview of the configuration and setup process:  
 <p>
-  <span style="color: #00ff00;">The following chart is clickable</span>
+  <span "font-size:0.5em;">The following chart is clickable</span>
 </p>  
 
 ```mermaid
