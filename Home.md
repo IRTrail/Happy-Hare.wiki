@@ -56,7 +56,9 @@ In power shell, and with Mainsail, this will look like this:
 Alternatively, you can use your Klipper ip address, which will look something like this:  
 ```ssh pi@192.168.0.256```  
 (You'll need to change the ip address.)  
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/834e3a13-6b8f-47a4-ae5a-5e4da6716bbf)
+<p align="center">
+  <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/834e3a13-6b8f-47a4-ae5a-5e4da6716bbf" />
+</p>
 
 From there, you're going to clone Happy Hare software to your rpi:  
 ```
