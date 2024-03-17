@@ -15,7 +15,10 @@ Supported MMU types:
 * Generic MMU (basic setup files only)
 
 #### General overview of the configuration and setup process:  
-<p><span style="color: #00ff00;">The following chart is clickable</span></p>
+<p>
+  <span style="color: #00ff00;">The following chart is clickable</span>
+</p>  
+
 ```mermaid
 flowchart LR
     A[Fully Built ERCF] --> B
