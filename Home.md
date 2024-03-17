@@ -20,7 +20,7 @@ The following chart is clickable:
 ```mermaid
 flowchart LR
     A[Fully Built ERCF] --> B
-    B(Software Installation) --> C
+    B(Software Installation) ---> C
     C(Configuration Files Setup) --> D
     D(Hardware Calibration) --> E
     E(Slicer Setup) --> F
@@ -32,19 +32,33 @@ flowchart LR
     H(Blobifier)
     I(EREC)
     J(Customization)
-    subgraph B[Setup Steps]
-    B --> B1[/MMU Type/]
-    B --> B2[/Filament Blocks/]
-    B --> B3[/Number of Gates/]
-    B --> B4[/Control Board Type/]
-    B --> B5[/Control Board Address/]
-    B --> B6[/Selector Touch Operation/]
-    B --> B7[/LED Options/]
-    B --> B8[/Servo Options/]
-    B --> B9[/Clog Detection/]
-    B --> B10[/Tool Gate Mapping/]
-    B --> B11[/Finalization/]
+    B --o subB
+        subgraph subB [Installation Steps]
+            direction LR
+            B1[/MMU Type/]
+            B2[/Filament Blocks/]
+            B3[/Number of Gates/]
+            B4[/Control Board Type/]
+            B5[/Control Board Address/]
+            B6[/Selector Touch Operation/]
+            B7[/LED Options/]
+            B8[/Servo Options/]
+            B9[/Clog Detection/]
+            B10[/Tool Gate Mapping/]
+            B11[/Finalization/]
+        end
     click B "https://github.com/IRTrail/Happy-Hare/wiki#---software-installation" "Software Installation Link"
+    click B1 "https://github.com/IRTrail/Happy-Hare/wiki#1--mmu-type"
+    click B2 "https://github.com/IRTrail/Happy-Hare/wiki#2-filament-blocks"
+    click B3 "https://github.com/IRTrail/Happy-Hare/wiki#3-number-of-gates"
+    click B4 "https://github.com/IRTrail/Happy-Hare/wiki#4-control-board"
+    click B5 "https://github.com/IRTrail/Happy-Hare/wiki#5-control-board-address"
+    click B6 "https://github.com/IRTrail/Happy-Hare/wiki#6--selector-touch-operation"
+    click B7 "https://github.com/IRTrail/Happy-Hare/wiki#7-led-options"
+    click B8 "https://github.com/IRTrail/Happy-Hare/wiki#8-servo-options"
+    click B9 "https://github.com/IRTrail/Happy-Hare/wiki#9--clog-detection"
+    click B10 "https://github.com/IRTrail/Happy-Hare/wiki#10--tool-to-gate-mapping"
+    click B11 "https://github.com/IRTrail/Happy-Hare/wiki#11-final-step"
 ```
 On the right of the page is an index of pages for each step in the process. Navigate to them for a breakout description of the step and instructions to accomplish each step.
 
