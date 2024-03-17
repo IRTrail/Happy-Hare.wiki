@@ -21,7 +21,7 @@ The following chart is clickable:
 flowchart LR
     A[Fully Built ERCF] --> B
     B(Software Installation) ---> C
-    C(Configuration Files Setup) --> D
+    C(Configuration Files) --> D
     D(Hardware Calibration) --> E
     E(Slicer Setup) --> F
     F(Final Setup) --> G
