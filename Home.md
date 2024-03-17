@@ -15,9 +15,7 @@ Supported MMU types:
 * Generic MMU (basic setup files only)
 
 #### General overview of the configuration and setup process:  
-<p>
-  <span "font-size:0.5em;">The following chart is clickable</span>
-</p>  
+The following chart is clickable:
 
 ```mermaid
 flowchart LR
