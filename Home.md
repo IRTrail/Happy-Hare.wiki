@@ -32,6 +32,17 @@ flowchart LR
     H(Blobifier)
     I(EREC)
     J(Customization)
+    B --> B1[/MMU Type/]
+    B --> B2[/Filament Blocks/]
+    B --> B3[/Number of Gates/]
+    B --> B4[/Control Board Type/]
+    B --> B5[/Control Board Address/]
+    B --> B6[/Selector Touch Operation/]
+    B --> B7[/LED Options/]
+    B --> B8[/Servo Options/]
+    B --> B9[/Clog Detection/]
+    B --> B10[/Tool Gate Mapping/]
+    B --> B11[/Finalization/]
     click B "https://github.com/IRTrail/Happy-Hare/wiki#---software-installation" "Software Installation Link"
 ```
 On the right of the page is an index of pages for each step in the process. Navigate to them for a breakout description of the step and instructions to accomplish each step.
