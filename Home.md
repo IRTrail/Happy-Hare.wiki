@@ -21,7 +21,6 @@ flowchart  LR
 	F  -->  H(Blobifier)
 	F  -->  I(EREC)
 	F  -->  J(Customization)
-        
         click B "https://github.com/IRTrail/Happy-Hare/wiki#---software-installation" "Software Installation Link"	
 ```
 On the right of the page is an index of pages for each step in the process. Navigate to them for a breakout description of the step and instructions to accomplish each step.
