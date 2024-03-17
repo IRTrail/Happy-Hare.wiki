@@ -32,6 +32,7 @@ flowchart LR
     H(Blobifier)
     I(EREC)
     J(Customization)
+    subgraph B[Setup Steps]
     B --> B1[/MMU Type/]
     B --> B2[/Filament Blocks/]
     B --> B3[/Number of Gates/]
