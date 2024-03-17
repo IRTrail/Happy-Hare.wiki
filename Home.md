@@ -3,9 +3,9 @@
   <img src="https://github.com/moggieuk/Happy-Hare/blob/main/doc/happy_hare_logo.jpg" alt='Happy Hare KlipperScreen' width='30%'>
 </p>
 
-### ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Documentation and basic walkthrough for successfully setting up your MMU.
+## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Documentation and basic walkthrough for successfully setting up your MMU.
 This wiki serves to provide a logical set of instructions and FAQs to help you delve into the wonderful world of multi-material printing controlled by the extensive software suite Happy Hare.
-### ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Organization
+## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Organization
 The Wiki is organized to be as organic in nature as possible. The goal is to help you go step by step from having the MMU hardware built to a fully functioning setup. Since Happy Hare is intended to work for multiple MMUs, please consult the respective resources for hardware sourcing, building, and printed parts requirements.  
 
 Supported MMU types:
@@ -14,7 +14,7 @@ Supported MMU types:
 * Tradrack v1.0
 * Generic MMU (basic setup files only)
 
-#### General overview of the configuration and setup process:  
+### General overview of the configuration and setup process:  
 The following chart is clickable:
 
 ```mermaid
@@ -36,7 +36,7 @@ flowchart LR
 ```
 On the right of the page is an index of pages for each step in the process. Navigate to them for a breakout description of the step and instructions to accomplish each step.
 
-### ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Commonly used terms, abbreviations, and their meanings.
+## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Commonly used terms, abbreviations, and their meanings.
 This is just a list of some common terms that are thrown around the 3D printing community and by Linux geeks. Now, you'll kinda know what they're talking about!
 - rpi: Just a short name for [Raspberry Pi](https://en.wikipedia.org/wiki/Raspberry_Pi), which is a single board computer which runs Klipper.
 - ssh: This stands for "[Secure Shell](https://en.wikipedia.org/wiki/Secure_Shell)". It's a remote terminal, or a way to access one computer remotely. Basically, using [PuTTY](https://putty.org/) or even [Windows Power Shell](https://learn.microsoft.com/en-us/powershell/scripting/learn/remoting/ssh-remoting-in-powershell?view=powershell-7.4), you can log into the rpi computer and run it as if you were actually plugged in with a keyboard and monitor.
@@ -46,21 +46,22 @@ This is just a list of some common terms that are thrown around the 3D printing 
 - bash: [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) is a Linux shell which handles user inputs and translates them from one confusing language (Linux commands) to another far more confusing language (computer machine code). If you want to see which shell you're using, just type `echo $0` at the prompt, and it will likely return `bash`.
 - bash script: A file containing a bunch of "scripted" commands, which the shell executes in order.
 
-### ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Software Installation
+## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Software Installation
 
 This section deals with installing Happy Hare to the host computer (most commonly the Raspberry Pi).
 
-#### Happy Hare General Operation
+### Happy Hare General Operation
 First, let's take a moment to understand what Happy Hare is and gain a basic understanding of how it works.  
 
 Happy Hare software is modular in nature and works as a "["State Machine"](https://en.wikipedia.org/wiki/Finite-state_machine)" in that it manages the state of the MMU and the transitions between states. This means that most parameters can be changed during runtime, or if you will, while in operation.  
 
 If you're not a software and automation expert, you can think of Happy Hare as a browser plugin and Klipper as the browser. Just like Chrome, Edge, et. al. functionality can be expanded with plugins, Happy Hare expands the functionality of Klipper. In the same way that an ad blocker doesn't change how the browser works internally, but filters out annoyances buy __changing the state__ of the data the browser uses, Happy Hare works with Klipper to change the state of the ERCF hardware. That's the basic idea of how Happy Hare works.
 
-#### Software Installation Steps
+### Software Installation Steps
 Let's install the software now.
 Basically, the installation proceeds as with any other git based software, indeed like Klipper itsself.
 
+#### Cloning into Happy Hare
 The first step is to clone the Happy Hare repository onto your Raspberry Pi. If you're unfamiliar with cloning, it just copies all the data in the git repository to your local computer. Since the Happy Hare git has all the necessay software, we use the `git clone` functionality to pull everything from github to the local computer (the rpi, in most cases of Klipper). So, go ahead and log into your rpi via ssh.
 
 In power shell, and with Mainsail, this will look like this:  
@@ -94,21 +95,21 @@ Here is a picture of the previous steps successfully performed:
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/4bd059da-4da3-4b44-9e39-52f87c7aad2c" alt="Successful Steps" width="700" height="347" />
 </p>
 
+#### Running the installation script
 Finally, you'll install Happy Hare using a bash script which contains all the commands necessary to install Happy Hare:  
 ```./install.sh -i```  
 
  - *Here, we're using the `-i` switch (switch is more Linux Geek for "option") to activate an interactive install. This will help guide you through setting most basic options for your MMU. This is generally only needed for the first install. Upgrading can be done by `./install.sh` with no switches.*   
 
 You'll be asked a series of questions pertaining to your hardware and options.
-1.  First is the type of MMU. Choose from the list. The options will from here out based on what you choose:  
-ERCF v1.1
+##### 1.  First is the type of MMU. Choose from the list. The options will from here out based on what you choose:   
+
+* ERCF v1.1
     - "stock" ERCF v1.1 (Threaded rods, support blocks between every 3rd gate, etc.) 
-
-    ERCF V2.0
+* ERCF V2.0
     - This includes the "ThumperBlocs" mod. However, you'll need the "Thicker" ThumperBlocks.
-
-    Tradrack v1.0  
-    Other  
+* Tradrack v1.0  
+* Other  
     - Custom setup
     - Just basic files you can edit yourself later.  
 
@@ -117,57 +118,61 @@ ERCF v1.1
 
 For this example, we're just going to run through a ERCF V2.O install, as that is the most popular option at the time of this writing.  
 
-2.  You'll be asked if you're using Thumperblocks:  
+##### 2.  You'll be asked if you're using Thumperblocks:  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/7f842c87-0a08-48d1-b5d1-7421fd7e089e" alt="Initial setip 2 - ThumperBlocks" width="810" height="35" />
 </p>
 Enter the appropriate answer.  
 
-3.  Happy Hare installer then asks for the number of gates:  
+##### 3.  Happy Hare installer then asks for the number of gates:  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/32644faf-6c52-4c4b-91f6-63e1db27e512" alt="Initial setup 3 - gates" width="319" height="34" />
 </p>
 Enter the correct number of gates for your ERCF.  
 
-4.  Select the type of control board you have installed:  
+##### 4.  Select the type of control board you have installed:  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/de6ff395-9785-4c5d-9fed-92a48cd119d2" alt="Initial setup 4 - Board Type" width="364" height="131" />
 </p>
 
-5. Happy Hare will then attempt to figure out where your control board is. So far, this doesn't work for CANBUS boards:  
+##### 5. Happy Hare will then attempt to figure out where your control board is. So far, this doesn't work for CANBUS boards:  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/57814902-26cf-47d4-ada7-bee5f2c0eb41" />
 </p>  
 
-6.  Decide whether or not to enable Selector Touch operation. This can help with recovery of an error, but is also a bit difficult to get set up properly. It's better to say "no" and get it working after you're more familiar with the ERCF and Happy Hare:  
+##### 6.  Selector touch operation:
+Decide whether or not to enable Selector Touch operation. This can help with recovery of an error, but is also a bit difficult to get set up properly. It's better to say "no" and get it working after you're more familiar with the ERCF and Happy Hare.  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/17309aee-2980-4184-bc70-9eeca3399aba" />
 </p>  
 
-7.  If you have neopixels installed on your ERCF, enable them here:  
+##### 7.  If you have neopixels installed on your ERCF, enable them here:  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/91053e99-1bf6-4ebd-9a75-e2aac326390b" />
 </p>
 
-8.  Select your servo option:  
+##### 8.  Select your servo option:  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/f26d3fd0-0fe7-4d11-9f2e-fb66ce02a11c" />
 </p>
 
-9.  If you have a reliable encoder, it's probably best to enable clog detection and set it to automatic. This acts like a smart filament sensor and will pause the print if something goes bad with the filament feed:  
+##### 9.  Clog detection:
+If you have a reliable encoder, it's probably best to enable clog detection and set it to automatic. This acts like a smart filament sensor and will pause the print if something goes bad with the filament feed.  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/2b0228c4-91cc-4797-b0a7-99ba64c40b16" />
 </p>  
 
-10.  Happy Hare has the capability to map multiple gates to one tool. This allows for "endless spool" operation. When one spool runs out, if you have the same material and color mapped to another gate, it will automatically switch to the other gate and resume printing. If you have an encoder and gate switches, this option is recommended for long prints:  
+##### 10.  Tool to gate mapping:  
+Happy Hare has the capability to map multiple gates to one tool. This allows for "endless spool" operation. When one spool runs out, if you have the same material and color mapped to another gate, it will automatically switch to the other gate and resume printing. If you have an encoder and gate switches, this option is recommended for long prints.  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/25dfd408-1fab-4136-809f-88d6174b18aa />
 </p>
 
-11. The last step asks to add the `[include mmu*]` lines to your printer.cfg. ***On initial setup, select yes.*** In the image below, it was set to "no" because Happy Hare is already installed and wasn't needed:  
+##### 11. Final step:
+The last step asks to add the `[include mmu*]` lines to your printer.cfg. ***On initial setup, select yes.*** In the image below, it was set to "no" because Happy Hare is already installed and wasn't needed.  
 <p align="center">
   <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/27418658-2433-4338-ab9d-38cd7037980d" />
-</p?
+</p>
 
 From here, Happy Hare will install itself with the options you've selected. You should have a nice little report that Happy Hare is ready:  
 <p align="center">
