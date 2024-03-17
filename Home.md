@@ -32,7 +32,7 @@ flowchart LR
     H(Blobifier)
     I(EREC)
     J(Customization)
-    B --o subB
+    B --- subB
         subgraph subB [Installation Steps]
             direction LR
             B1[/MMU Type/]
