@@ -15,13 +15,9 @@ Supported MMU types:
 * Tradrack v1.0
 * Generic MMU (basic setup files only)
 
-### General overview of the configuration and setup process:  
-The following chart is clickable:
+### General overview of the configuration and setup process:
 
 ```mermaid
-mermaid.initialize({
-  startOnLoad: true
-});
 flowchart LR
     A[Fully Built ERCF] --> B
     B(Software Installation) ---> C
@@ -51,19 +47,6 @@ flowchart LR
             B10[/Tool Gate Mapping/]
             B11[/Finalization/]
         end
-    click B "https://github.com/IRTrail/Happy-Hare/wiki#---software-installation"
-    click B1 "https://github.com/IRTrail/Happy-Hare/wiki#1--mmu-type"
-    click B2 "https://github.com/IRTrail/Happy-Hare/wiki#2-filament-blocks"
-    click B3 "https://github.com/IRTrail/Happy-Hare/wiki#3-number-of-gates"
-    click B4 "https://github.com/IRTrail/Happy-Hare/wiki#4-control-board"
-    click B5 "https://github.com/IRTrail/Happy-Hare/wiki#5-control-board-address"
-    click B6 "https://github.com/IRTrail/Happy-Hare/wiki#6--selector-touch-operation"
-    click B7 "https://github.com/IRTrail/Happy-Hare/wiki#7-led-options"
-    click B8 "https://github.com/IRTrail/Happy-Hare/wiki#8-servo-options"
-    click B9 "https://github.com/IRTrail/Happy-Hare/wiki#9--clog-detection"
-    click B10 "https://github.com/IRTrail/Happy-Hare/wiki#10--tool-to-gate-mapping"
-    click B11 "https://github.com/IRTrail/Happy-Hare/wiki#11-final-step"
-    click C "https://github.com/IRTrail/Happy-Hare/wiki#---configuration-files-setup"
 ```
 On the right of the page is an index of pages for each step in the process. Navigate to them for a breakout description of the step and instructions to accomplish each step.
 
