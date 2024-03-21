@@ -19,6 +19,9 @@ Supported MMU types:
 The following chart is clickable:
 
 ```mermaid
+mermaid.initialize({
+  startOnLoad: true
+});
 flowchart LR
     A[Fully Built ERCF] --> B
     B(Software Installation) ---> C
@@ -48,7 +51,7 @@ flowchart LR
             B10[/Tool Gate Mapping/]
             B11[/Finalization/]
         end
-    click B "https://github.com/IRTrail/Happy-Hare/wiki#---software-installation" "Software Installation Link"
+    click B "https://github.com/IRTrail/Happy-Hare/wiki#---software-installation"
     click B1 "https://github.com/IRTrail/Happy-Hare/wiki#1--mmu-type"
     click B2 "https://github.com/IRTrail/Happy-Hare/wiki#2-filament-blocks"
     click B3 "https://github.com/IRTrail/Happy-Hare/wiki#3-number-of-gates"
