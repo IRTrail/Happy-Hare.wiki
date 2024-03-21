@@ -60,6 +60,7 @@ flowchart LR
     click B9 "https://github.com/IRTrail/Happy-Hare/wiki#9--clog-detection"
     click B10 "https://github.com/IRTrail/Happy-Hare/wiki#10--tool-to-gate-mapping"
     click B11 "https://github.com/IRTrail/Happy-Hare/wiki#11-final-step"
+    click C "https://github.com/IRTrail/Happy-Hare/wiki#---configuration-files-setup"
 ```
 On the right of the page is an index of pages for each step in the process. Navigate to them for a breakout description of the step and instructions to accomplish each step.
 
