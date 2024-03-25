@@ -1,5 +1,3 @@
-
-
 # Happy Hare Wiki
 <p align="center">
   <img src="https://github.com/moggieuk/Happy-Hare/blob/main/doc/happy_hare_logo.jpg" alt='Happy Hare KlipperScreen' width='30%'>
@@ -242,7 +240,8 @@ That's pretty much it for setting up the MMU control board. Simple, right? (Ok, 
 This is where all the user adjustable hardware based parameters are stored. Things that relate to the actual physical parts of the MMU unit.
 #### Gear Stepper Setup
 The first item you'll see in `mmu_hardware.cfg` is the gear stepper configuration section. The gear stepper is the motor that drives the filament through the MMU. There are various mechanisms which accomplish this based on the MMU type. However, they all have a motor that provides the force to move the filament. This section is where you set that up. It's very similar to the rest of Klipper motor and driver setup. [Klipper's documentaton](https://www.klipper3d.org/TMC_Drivers.html) has a pretty good explanation of how the driver settings work. 
-The defaults are fairly good for most setups. We'll go ahead and walk through the settings anyway:
+The defaults are fairly good for most setups. We'll go ahead and walk through the settings anyway:  
+
 `uart_pin` is the communication pin for the stepper motor. This uses the alias setup in `mmu.cfg`. You can change this to the actual pin call out if the default doesn't work for some reason or you're seting up a custom MMU and don't use the aliases. __It's important to understand that, when using aliases, the pin modifiers `!`, `^`, etc., are used in the config file, not in `mmu.cfg`.__  
 
  `run_current` is important to set correctly. This is the maximum amount of current the driver will provide to the motor. More current means more power. However, it also means more heat. Heat destroys stepper motors in a hurry. Check the specs on your particular motor and use that as a starting place. You can adjust it based on how much heat the motor is generating. If you can't hold your finger on it more than about two seconds, it's too hot. Move the current down. If your stepper consistently makes a whistling sound without moving the filament, consider adjusting the current up 10% or so. Keep in mind, speeds and accelerations have a lot to do with how much force is required to move the filament, so adjust the current up as a last resort, after you've adjusted speed and accelerations. Only adjust it up carefully and monitor your motor temp carefully. Burning out a stepper is a bad day all together.  
