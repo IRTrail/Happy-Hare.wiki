@@ -1,4 +1,3 @@
-
 # Happy Hare Wiki
 <p align="center">
   <img src="https://github.com/moggieuk/Happy-Hare/blob/main/doc/happy_hare_logo.jpg" alt='Happy Hare KlipperScreen' width='30%'>
@@ -81,17 +80,18 @@ This is just a list of some common terms that are thrown around the 3D printing 
 
 
 
-### Happy Hare General Operation
+## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Happy Hare General Operation
 First, let's take a moment to understand what Happy Hare is and gain a basic understanding of how it works.  
 
 Happy Hare software is modular in nature and works as a "["State Machine"](https://en.wikipedia.org/wiki/Finite-state_machine)" in that it manages the state of the MMU and the transitions between states. This means that most parameters can be changed during runtime, or if you will, while in operation.  
 
 If you're not a software and automation expert, you can think of Happy Hare as a browser plugin and Klipper as the browser. Just like Chrome, Edge, et. al. functionality can be expanded with plugins, Happy Hare expands the functionality of Klipper. In the same way that an ad blocker doesn't change how the browser works internally, but filters out annoyances buy __changing the state__ of the data the browser uses, Happy Hare works with Klipper to change the state of the ERCF hardware. That's the basic idea of how Happy Hare works.
 
+## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Setup and installation pages
+These are links to the setup and installation pages. They're broken out into individual pages because this one would be longer than a linear algebra lecture otherwise. So, grab a cup of coffee and work your way down the list.
   
-
-
-## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Configuration Files Setup  
+### [Happy Hare Software Installation Wiki](https://github.com/IRTrail/Happy-Hare/wiki/Software-Installation-Wiki)
+### Configuration Files Setup  
 Here, we'll walk through the configuration files and how the settings affect the performance of the ERCF.  
 
 It's worthwhile to note that there are only a few configuration files that are user editable. You'll notice a whole bunch more files that aren't user editable. The only files we need to worry about are:
@@ -103,25 +103,8 @@ It's worthwhile to note that there are only a few configuration files that are u
 
 These files contain all the user editable parameters for the basic MMU setup. Other folders have things for additional functionality like the [Blobifier](https://github.com/Dendrowen/Blobifier), [EREC](https://github.com/kevinakasam/ERCF_Filament_Cutter), etc. They'll be part of a different section.  
 
-### mmu.cfg
-Let's go ahead and start with walking through `mmu.cfg`. This file contains the mmu control board device location and aliases for control board pins. If you did the interactive install with one of the supported boards, this should be mostly configured for you.
-#### mmu control board device location
-This is where you're going to place your device location. If you have a usb connected MMU control board like the EZBRD, you'll enter something like:
-`
-serial: /dev/serial/by-id/usb-Klipper_lpc1768_1FB0000802094AAF07825E5DC52000F5-if00
-`
-<PIC HERE>
-It's important to include `/dev/serial/by-id/` because Klipper and Linux need the full path name to make the connection. One way to find this info is with the new Mainsail `DEVICES` button. It's in the top right of the screen when editing a config file.
-<PIC HERE>
+mmu.cfg Setup Wiki
 
-Otherwise, you'll need to ssh into the rpi and do a `ls /dev/serial/by-id/` to find your serial device (usually connected to the rpi with a USB cable). This is very similar to how you connected your main MCU to klipper in `printer.cfg`.  
-
-If you use CANBUS, then you'll enter your CANBUS UUID in the same location, but the line will look something like this:
-`canbus_uuid: 9x23a8958x9e`
-<PIC HERE>
-We're not going to go into retrieving the UUID, but [Esoterical has a good guide](https://canbus.esoterical.online/) if you need help. The Mainsail button will try to find the CANBUS UUID, but it doesn't work if Klipper is already flashed to it.
-
-That's pretty much it for setting up the MMU control board. Simple, right? (Ok, I know just copying and pasting is simple and getting the correct stuff to copy and paste is the hard part. I feel for you. If you need help, I would suggest hitting up discord and asking in the `Klipper` channel.
 ### mmu_hardware.cfg
 This is where all the user adjustable hardware based parameters are stored. Things that relate to the actual physical parts of the MMU unit.
 #### Gear Stepper Setup
