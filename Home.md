@@ -90,9 +90,9 @@ If you're not a software and automation expert, you can think of Happy Hare as a
 ## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Setup and installation pages
 These are links to the setup and installation pages. They're broken out into individual pages because this one would be longer than a linear algebra lecture otherwise. So, grab a cup of coffee and work your way down the list.
   
-### <p align="left"><img src="https://lessonpix.com/drawings/22744/90x85/Carrot.png" alt="" width="30" height="28" />Software installation</p>
+### <p align="left"><img src="https://lessonpix.com/drawings/22744/90x85/Carrot.png" alt="" width="23" height="21" />Software installation</p>
 [Happy Hare Software Installation Wiki](https://github.com/IRTrail/Happy-Hare/wiki/Software-Installation-Wiki)
-### <p align="left"><img src="https://lessonpix.com/drawings/22744/90x85/Carrot.png" alt="" width="30" height="28" />Configuration Files Setup</p>  
+### <p align="left"><img src="https://lessonpix.com/drawings/22744/90x85/Carrot.png" alt="" width="23" height="21" />Configuration Files Setup</p>  
 Here, we'll walk through the configuration files and how the settings affect the performance of the ERCF.  
 
 It's worthwhile to note that there are only a few configuration files that are user editable. You'll notice a whole bunch more files that aren't user editable. The only files we need to worry about are:
