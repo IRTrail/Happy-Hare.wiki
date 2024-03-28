@@ -12,6 +12,12 @@ Github user Dendrowen (our beloved Blobifier dev) also provided these steps ([fr
 - Increase Pi voltage to 5.1V
 - Replace SD card  
 
+## Slicer Errors
+### Purge Volume Error
+`Incorrect number of values for PURGE_VOLUMES. Expect 1, 8, 16, or 64, got XXX`
+This usually happens when your number of filaments in the slicer doesn't match the number of gates in the MMU.
+For instance, if you have an 8 gate MMU and your slicer only has 7 filaments:
+
 ## BTT MMB Issues
 ### No rule to make target 'flash'
 This is because the Linux operating system on the Raspberry Pi doesn't know how to flash the firmware. When you do the `make` command, it compiles the firmware from a bunch of options that you entered in `make menuconfig` into machine readable code. `make flash` is used to send that compiled firmware to the MMB. Somewhere along the way, the `make` command doesn't get the right instructions for pushing the file to the board.
