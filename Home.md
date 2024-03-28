@@ -369,3 +369,8 @@ This section allows you to configure neopixel chains in the MMU.
 
 Here is a rough diagram of how the LED indices work:
 ![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/9e723f0f-8a79-41be-acc0-83636eb43da3)
+
+That pretty much sums up `mmu_hardware.cfg`.
+<p align="center">
+	<img src="https://c.tenor.com/dJD2iLU0qGEAAAAC/high-five-top-gun.gif" alt="" width="244" height="146" />
+</p>
