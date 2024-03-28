@@ -17,6 +17,13 @@ Github user Dendrowen (our beloved Blobifier dev) also provided these steps ([fr
 `Incorrect number of values for PURGE_VOLUMES. Expect 1, 8, 16, or 64, got XXX`
 This usually happens when your number of filaments in the slicer doesn't match the number of gates in the MMU.
 For instance, if you have an 8 gate MMU and your slicer only has 7 filaments:
+<p align="center">
+    <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/a6d685e8-6ad8-4870-b998-94bd7439c34a" alt="" width="422" height="195" />
+</p>
+Add in a placeholder filament so the number of tools and filaments matches the number of gates in the MMU:
+<p align="center">
+    <img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/3a566194-eeaf-46fb-bf60-cafe69d04ff9" alt="" width="419" height="153" />
+</p>
 
 ## BTT MMB Issues
 ### No rule to make target 'flash'
