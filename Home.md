@@ -97,7 +97,7 @@ Here, we'll walk through the configuration files and how the settings affect the
 
 It's worthwhile to note that there are only a few configuration files that are user editable. You'll notice a whole bunch more files that aren't user editable. The only files we need to worry about are:
 
- - `/base/mmu.cfg`
+ - `[/base/mmu.cfg](https://github.com/IRTrail/Happy-Hare/wiki/mmu.cfg-Wiki)`
  - `/base/mmu_hardware.cfg`
  - `/base/mmu_macro_vars.cfg`
  - `/base/mmu_parameters.cfg`
