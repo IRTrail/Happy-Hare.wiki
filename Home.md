@@ -8,14 +8,17 @@ The best way is to speak up on the [Voron ERCF Discord channel](https://discord.
 Another avenue is the [the ERCF V2 Github Discussion Board,](https://github.com/Enraged-Rabbit-Community/ERCF_v2/discussions), however, it is not as well monitored as the Discord channel.  
 
 When you ask for help you should be prepared to provide the following information:
-- klippy log
-- mmu log
+- klippy.log
+- mmu.log
 - specific error text (copy and paste out of Mainsail would work)
 - a detailed description of what has occurred
 - details about what was happening when the error occurred
 - detailed pictures of the issue if it is physical in nature
 
 Also, **be respectful**. The team works diligently to advance the hardware and software. Direct messaging them is frowned upon and you'll not be moved to the front of the queue by doing so.
+
+Hint:
+The easiest way to get logs is to download them through Mainsail. Click the "Machine" tab, then in the dropdown at the top, select "logs". Then look for the chosen log file and RIGHT click and select download.
 
 ## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Documentation and basic walkthrough for successfully setting up your MMU.
 This wiki serves to provide a logical set of instructions and FAQs to help you delve into the wonderful world of multi-material printing controlled by the extensive software suite Happy Hare.
