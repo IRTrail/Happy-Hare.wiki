@@ -79,9 +79,7 @@ This is just a list of some common terms that are thrown around the 3D printing 
 - bash: [Bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) is a Linux shell which handles user inputs and translates them from one confusing language (Linux commands) to another far more confusing language (computer machine code). If you want to see which shell you're using, just type `echo $0` at the prompt, and it will likely return `bash`.
 - bash script: A file containing a bunch of "scripted" commands, which the shell executes in order.
 
-## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Software Installation
 
-This section deals with installing Happy Hare to the host computer (most commonly the Raspberry Pi).
 
 ### Happy Hare General Operation
 First, let's take a moment to understand what Happy Hare is and gain a basic understanding of how it works.  
