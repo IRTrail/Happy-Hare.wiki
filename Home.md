@@ -1,3 +1,4 @@
+
 # Happy Hare Wiki
 <p align="center">
   <img src="https://github.com/moggieuk/Happy-Hare/blob/main/doc/happy_hare_logo.jpg" alt='Happy Hare KlipperScreen' width='30%'>
@@ -13,6 +14,7 @@ Another avenue is the [the ERCF V2 Github Discussion Board,](https://github.com/
 When you ask for help you should be prepared to provide the following information:
 - klippy.log
 - mmu.log
+- version information (copy output from `MMU_STATUS SHOWCONFIG=1`)
 - specific error text (copy and paste out of Mainsail would work)
 - a detailed description of what has occurred
 - details about what was happening when the error occurred
@@ -345,4 +347,25 @@ Happy Hare can utilize a plethora of sensors to determine where the filament is 
 
 That's all for sensors. LED setup is next.
 #### LED or Neopixel Setup
-This section allows you to configure neopixel chains in the MMU. 
+This section allows you to configure neopixel chains in the MMU.   
+
+`pin` is the alias for the neopixel drive pin.
+
+`chain_count` is the number of individual LEDs in the neopixel chain. Note, if you use entry, exit, and status LEDs, the can all be chained together as one neopixel chain. You'll need to keep track of the order from the MMU board to the end of the chain.
+
+`color_order` this is specified by the neopixel manufacturer. Match this with the documentation from your neopixel supplier.
+
+`num_gates` is the number of gates your MMU has.
+
+`led_strip` is used to direct the MMU effects to the correct neopixel chain.
+
+`exit_range` the indices for the exit LEDs.
+
+`entry_range` the indices for the entry LEDs.
+
+`status_index` the led index for the status LED.
+
+`frame_rate` how fast the neopixel chain is updated. Leave it at 24 for smooth operation without putting excess load on the MMU board processor.  
+
+Here is a rough diagram of how the LED indices work:
+![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/9e723f0f-8a79-41be-acc0-83636eb43da3)
