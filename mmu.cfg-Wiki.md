@@ -4,7 +4,7 @@ Let's go ahead and start with walking through `mmu.cfg`. This file contains the 
 If you have a custom setup, enter your pins here. Don't add pin modifiers such as `!` or `^` here. Just the pin name.
 
 ## mmu control board device location
-This is where you're going to place your device location. If you have a usb connected MMU control board like the EZBRD, you'll enter something like:
+This is where you're going to place your device location. If you have a usb connected MMU control board like the EZBRD, you'll enter something like:  
 ![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/f88c5e84-1695-4fb2-ba62-315406874d71)  
 
 It's important to include `/dev/serial/by-id/` because Klipper and Linux need the full path name to make the connection. One way to find this info is with the new Mainsail `DEVICES` button. It's in the top right of the screen when editing a config file.
