@@ -97,12 +97,9 @@ Here, we'll walk through the configuration files and how the settings affect the
 
 It's worthwhile to note that there are only a few configuration files that are user editable. You'll notice a whole bunch more files that aren't user editable. The only files we need to worry about are:
 
- - `[/base/mmu.cfg](https://github.com/IRTrail/Happy-Hare/wiki/mmu.cfg-Wiki)`
- - `/base/mmu_hardware.cfg`
+ - [/base/mmu.cfg](https://github.com/IRTrail/Happy-Hare/wiki/mmu.cfg-Wiki)
+ - [/base/mmu_hardware.cfg](https://github.com/IRTrail/Happy-Hare/wiki/mmu_hardware.cfg-Wiki)
  - `/base/mmu_macro_vars.cfg`
  - `/base/mmu_parameters.cfg`
 
 These files contain all the user editable parameters for the basic MMU setup. Other folders have things for additional functionality like the [Blobifier](https://github.com/Dendrowen/Blobifier), [EREC](https://github.com/kevinakasam/ERCF_Filament_Cutter), etc. They'll be part of a different section.  
-
-[mmu.cfg Wiki](https://github.com/IRTrail/Happy-Hare/wiki/mmu.cfg-Wiki)  
-[mmu_hardware.cfg Wiki](https://github.com/IRTrail/Happy-Hare/wiki/mmu_hardware.cfg-Wiki)
