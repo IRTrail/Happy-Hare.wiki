@@ -90,7 +90,7 @@ If you're not a software and automation expert, you can think of Happy Hare as a
 ## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Setup and installation pages
 These are links to the setup and installation pages. They're broken out into individual pages because this one would be longer than a linear algebra lecture otherwise. So, grab a cup of coffee and work your way down the list.
   
-### Software installation
+### <p align="left"><img src="https://lessonpix.com/drawings/22744/90x85/Carrot.png" /></p>Software installation
 [Happy Hare Software Installation Wiki](https://github.com/IRTrail/Happy-Hare/wiki/Software-Installation-Wiki)
 ### Configuration Files Setup  
 Here, we'll walk through the configuration files and how the settings affect the performance of the ERCF.  
