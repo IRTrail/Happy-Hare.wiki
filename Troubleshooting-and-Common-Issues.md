@@ -10,4 +10,12 @@ Github user Dendrowen (our beloved Blobifier dev) also provided these steps ([fr
 - Check wiring
 - Replace rPi
 - Increase Pi voltage to 5.1V
-- Replace SD card
+- Replace SD card  
+
+## BTT MMB Issues
+### No rule to make target 'flash'
+This is because the Linux operating system on the Raspberry Pi doesn't know how to flash the firmware. When you do the `make` command, it compiles the firmware from a bunch of options that you entered in `make menuconfig` into machine readable code. `make flash` is used to send that compiled firmware to the MMB. Somewhere along the way, the `make` command doesn't get the right instructions for pushing the file to the board.
+- Make sure you have all the correct options for the processor and communication ports set in `make menuconfig`.
+- Make sure your flash device (usually the CANBUS UUID) is correct.  
+
+The MMB is notorious for being difficult to flash. It doesn't seem to like running Katapult without Klipper installed. The instructions from BTT, well, they leave a lot to be desired. Some have had luck flashing both Katapult and Klipper (including the 8kib bootloader offset) over USB. That puts Katapult on the board so you can later flash firmware over CANBUS, as well as having the Klipper firmware running on the MMB before establishing CANBUS communications. So, try flashing both over USB. You'll need to get your UUID and save it first, so it can be put in `printer.cfg` or `mmu.cfg`.
