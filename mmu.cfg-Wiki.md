@@ -5,9 +5,6 @@ If you have a custom setup, enter your pins here. Don't add pin modifiers such a
 
 ## mmu control board device location
 This is where you're going to place your device location. If you have a usb connected MMU control board like the EZBRD, you'll enter something like:
-`
-serial: /dev/serial/by-id/usb-Klipper_lpc1768_1FB0000802094AAF07825E5DC52000F5-if00
-`
 ![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/f88c5e84-1695-4fb2-ba62-315406874d71)  
 
 It's important to include `/dev/serial/by-id/` because Klipper and Linux need the full path name to make the connection. One way to find this info is with the new Mainsail `DEVICES` button. It's in the top right of the screen when editing a config file.
@@ -15,9 +12,7 @@ It's important to include `/dev/serial/by-id/` because Klipper and Linux need th
 
 Otherwise, you'll need to ssh into the rpi and do a `ls /dev/serial/by-id/` to find your serial device (usually connected to the rpi with a USB cable). This is very similar to how you connected your main MCU to klipper in `printer.cfg`.  
 
-If you use CANBUS, then you'll enter your CANBUS UUID in the same location, but the line will look something like this:
-`canbus_uuid: 9x23a8958x9e`  
-
+If you use CANBUS, then you'll enter your CANBUS UUID in the same location, but the line will look something like this:  
 ![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/d294241f-6e68-496a-8ad2-8b0222192380)  
 
 We're not going to go into retrieving the UUID, but [Esoterical has a good guide](https://canbus.esoterical.online/) if you need help. The Mainsail button will try to find the CANBUS UUID, but it doesn't work if Klipper is already flashed to it.
