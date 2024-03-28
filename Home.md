@@ -104,5 +104,5 @@ It's worthwhile to note that there are only a few configuration files that are u
 
 These files contain all the user editable parameters for the basic MMU setup. Other folders have things for additional functionality like the [Blobifier](https://github.com/Dendrowen/Blobifier), [EREC](https://github.com/kevinakasam/ERCF_Filament_Cutter), etc. They'll be part of a different section.  
 
-[mmu.cfg Setup Wiki](https://github.com/IRTrail/Happy-Hare/wiki/mmu.cfg-Setup-Wiki)
+[mmu.cfg Setup Wiki](https://github.com/IRTrail/Happy-Hare/wiki/mmu.cfg-Setup-Wiki)  
 [mmu_hardware.cfg Setup Wiki](https://github.com/IRTrail/Happy-Hare/wiki/mmu_hardware.cfg-Setup-Wiki)
