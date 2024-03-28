@@ -1,7 +1,7 @@
 # ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Got problems? Here are some common solutions.  
 
 ## Klipper Issues
-### Timer too close
+### <p align="left"><img src="https://lessonpix.com/drawings/22744/90x85/Carrot.png" alt="" width="23" height="21" />Timer too close
 This is generally from having the gear stepper microsteps set too high. It should match up with the extruder, in ideal circumstances. 16 microsteps is plenty for the extruder and gear. If you still get `Timer Too Close` errors, try setting your gear stepper to 8 microsteps.
 
 Github user Dendrowen (our beloved Blobifier dev) also provided these steps ([from discord](https://discord.com/channels/460117602945990666/909743915475816458/1222875626231566396)):
@@ -13,7 +13,7 @@ Github user Dendrowen (our beloved Blobifier dev) also provided these steps ([fr
 - Replace SD card  
 
 ## Slicer Errors
-### Purge Volume Error
+### <p align="left"><img src="https://lessonpix.com/drawings/22744/90x85/Carrot.png" alt="" width="23" height="21" />Purge Volume Error
 `Incorrect number of values for PURGE_VOLUMES. Expect 1, 8, 16, or 64, got XXX`
 This usually happens when your number of filaments in the slicer doesn't match the number of gates in the MMU.
 For instance, if you have an 8 gate MMU and your slicer only has 7 filaments:
@@ -26,7 +26,7 @@ Add in a placeholder filament so the number of tools and filaments matches the n
 </p>
 
 ## BTT MMB Issues
-### No rule to make target 'flash'
+### <p align="left"><img src="https://lessonpix.com/drawings/22744/90x85/Carrot.png" alt="" width="23" height="21" />No rule to make target 'flash'
 This is because the Linux operating system on the Raspberry Pi doesn't know how to flash the firmware. When you do the `make` command, it compiles the firmware from a bunch of options that you entered in `make menuconfig` into machine readable code. `make flash` is used to send that compiled firmware to the MMB. Somewhere along the way, the `make` command doesn't get the right instructions for pushing the file to the board.
 - Make sure you have all the correct options for the processor and communication ports set in `make menuconfig`.
 - Make sure your flash device (usually the CANBUS UUID) is correct.  
