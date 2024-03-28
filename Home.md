@@ -90,7 +90,8 @@ If you're not a software and automation expert, you can think of Happy Hare as a
 ## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Setup and installation pages
 These are links to the setup and installation pages. They're broken out into individual pages because this one would be longer than a linear algebra lecture otherwise. So, grab a cup of coffee and work your way down the list.
   
-### [Happy Hare Software Installation Wiki](https://github.com/IRTrail/Happy-Hare/wiki/Software-Installation-Wiki)
+### Software installation
+[Happy Hare Software Installation Wiki](https://github.com/IRTrail/Happy-Hare/wiki/Software-Installation-Wiki)
 ### Configuration Files Setup  
 Here, we'll walk through the configuration files and how the settings affect the performance of the ERCF.  
 
@@ -103,5 +104,5 @@ It's worthwhile to note that there are only a few configuration files that are u
 
 These files contain all the user editable parameters for the basic MMU setup. Other folders have things for additional functionality like the [Blobifier](https://github.com/Dendrowen/Blobifier), [EREC](https://github.com/kevinakasam/ERCF_Filament_Cutter), etc. They'll be part of a different section.  
 
-#### [mmu.cfg Setup Wiki](https://github.com/IRTrail/Happy-Hare/wiki/mmu.cfg-Setup-Wiki)
-#### [mmu_hardware.cfg Setup Wiki](https://github.com/IRTrail/Happy-Hare/wiki/mmu_hardware.cfg-Setup-Wiki)
+[mmu.cfg Setup Wiki](https://github.com/IRTrail/Happy-Hare/wiki/mmu.cfg-Setup-Wiki)
+[mmu_hardware.cfg Setup Wiki](https://github.com/IRTrail/Happy-Hare/wiki/mmu_hardware.cfg-Setup-Wiki)
