@@ -7,7 +7,12 @@
 This wiki serves to provide a logical set of instructions and FAQs to help you delve into the wonderful world of multi-material printing controlled by the extensive software suite Happy Hare.
 
 ## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) How to get help
-The best way is to speak up on the [Voron ERCF Discord channel](https://discord.com/channels/460117602945990666/909743915475816458). There is a lot going on there, so be patient and persistent. Don't give up and someone will certainly help you.
+### Look at the troubleshooting page first
+There are a few recurring problems with simple solutions and we've tried our best to compile them here:  
+[Happy Hare Troubleshooting Guide](https://github.com/IRTrail/Happy-Hare/wiki/Troubleshooting-and-Common-Issues)  
+
+### Discord  
+If you don't find the answer there, speak up on the [Voron ERCF Discord channel](https://discord.com/channels/460117602945990666/909743915475816458). There is a lot going on there, so be patient and persistent. Don't give up and someone will certainly help you.
 Another avenue is the [the ERCF V2 Github Discussion Board,](https://github.com/Enraged-Rabbit-Community/ERCF_v2/discussions), however, it is not as well monitored as the Discord channel.  
 
 When you ask for help you should be prepared to provide the following information:
