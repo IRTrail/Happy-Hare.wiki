@@ -99,7 +99,7 @@ It's worthwhile to note that there are only a few configuration files that are u
 
  - [/base/mmu.cfg](https://github.com/IRTrail/Happy-Hare/wiki/mmu.cfg-Wiki)
  - [/base/mmu_hardware.cfg](https://github.com/IRTrail/Happy-Hare/wiki/mmu_hardware.cfg-Wiki)
- - `/base/mmu_macro_vars.cfg`
- - `/base/mmu_parameters.cfg`
+ - [/base/mmu_macro_vars.cfg](https://github.com/IRTrail/Happy-Hare/wiki/mmu_macro_vars.cfg-Wiki)
+ - [/base/mmu_parameters.cfg](https://github.com/IRTrail/Happy-Hare/wiki/mmu_parameters.cfg-Wiki)
 
 These files contain all the user editable parameters for the basic MMU setup. Other folders have things for additional functionality like the [Blobifier](https://github.com/Dendrowen/Blobifier), [EREC](https://github.com/kevinakasam/ERCF_Filament_Cutter), etc. They'll be part of a different section.  
