@@ -1,3 +1,7 @@
+## ![#f03c15](https://github.com/moggieuk/Happy-Hare/blob/main/doc/f03c15.png) ![#c5f015](https://github.com/moggieuk/Happy-Hare/blob/main/doc/c5f015.png) ![#1589F0](https://github.com/moggieuk/Happy-Hare/blob/main/doc/1589F0.png) Software Installation
+
+This section deals with installing Happy Hare to the host computer (most commonly the Raspberry Pi).
+
 ### Software Installation Steps
 Let's install the software now.
 Basically, the installation proceeds as with any other git based software, indeed like Klipper itsself.
