@@ -109,8 +109,8 @@ This section allows you to configure neopixel chains in the MMU.
 
 `frame_rate` how fast the neopixel chain is updated. Leave it at 24 for smooth operation without putting excess load on the MMU board processor.  
 
-Here is a rough diagram of how the LED indices work:
-![image](https://github.com/IRTrail/Happy-Hare/assets/53546870/9e723f0f-8a79-41be-acc0-83636eb43da3)
+Here is the main document for LED setup. There are lots of pictures and detailed info there.
+[Happy Hare LED setup documentation](https://github.com/moggieuk/Happy-Hare/blob/main/doc/leds.md)
 
 That pretty much sums up `mmu_hardware.cfg`.
 <p align="center">
