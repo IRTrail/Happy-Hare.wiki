@@ -89,7 +89,7 @@ This section controls the MMU LEDs. This does not affect any of the printer LEDs
 `variable_empty_light` defines the color used for an empty gate.
 
 ---
-### _MMU_SEQUENCE_VARS
+#### _MMU_SEQUENCE_VARS
 These control the movement of the toolhead during a tool change.  
 If `enable_park` is `False` all movement during a tool change is disabled during a print except when handling a filament runout where `enable_runout_park` controls parking. This allows for parking the toolhead only for filament runout handling or excludes parking the toolhead due to filament runout.  
 Parking the tool head when not printing is controlled by `enable_standalone_park`.  
