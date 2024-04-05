@@ -46,6 +46,7 @@ The next section deals with setting up the selector motor. This is very similar 
 
 That's all for the selector setup. Let's move on to the servo:
 #### Servo setup
+---
 There are two supported servos, the TowerPro MG90S and the Savox SH-0255MG. If you select one or the other during `./install.sh -i` the defaults will be set up well for you. If you have a custom servo selection, you'll want to consult the documentation for that servo.  
 
 `pin` is an alias for the PWM pin used to drive the servo.  
@@ -61,6 +62,7 @@ There are two supported servos, the TowerPro MG90S and the Savox SH-0255MG. If y
 If you have a gantry servo for the filament cutter, you can uncomment the section for that and configure your servo settings similar to above.  
 That's about it for servo hardware config, so let's get to the encoder.
 #### Encoder Setup
+---
 If your MMU has an encoder, this is where you set it up. The encoder is used to keep track of the filament position. It can detect filament clogs and runouts, and is used to synch the gear motor, as well as in calibrating gate rotation distance. If you chose the encoder during `./install.sh -i` the defaults should all be in place for your encoder.
 
 `encoder_pin` is an alias for the data pin used to read the encoder.  
@@ -75,6 +77,7 @@ If your MMU has an encoder, this is where you set it up. The encoder is used to 
 
 That's it for the encoder. The defaults are usually pretty good for this section. You should only need to adjust things if you have a custom MMU. Let's talk about sensors next:
 #### Filament Sensor Setup
+---
 Happy Hare can utilize a plethora of sensors to determine where the filament is in the filament path.  
 
 `pre_gate_switch_pin_#` pre gate switch aliases. Pre-gate swtiches are used to determine if filament is available at a gate. They also help with auto loading the filament into the gate. If the MMU selector is homed, tripping the gate switch by inserting filament will pull the filament into parking position and mark that gate as available in Happy Hare.
@@ -90,6 +93,7 @@ Happy Hare can utilize a plethora of sensors to determine where the filament is 
 
 That's all for sensors. LED setup is next.
 #### LED or Neopixel Setup
+---
 This section allows you to configure neopixel chains in the MMU.   
 
 `pin` is the alias for the neopixel drive pin.
