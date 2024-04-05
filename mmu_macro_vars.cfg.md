@@ -127,7 +127,8 @@ The following are similar to `_MMU_STATE_VARS` and allow user customization base
 
 `variable_user_post_load_extension` runs a command or macro after Happy Hare executes post-load logic.
 
-[gcode_macro _MMU_CUT_TIP_VARS]
+---
+#### _MMU_CUT_TIP_VARS
 description: Happy Hare toolhead tip cutting macro configuration variables
 gcode: # Leave empty
 
