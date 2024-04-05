@@ -1,14 +1,13 @@
-### mmu_macro_vars.cfg  
+# mmu_macro_vars.cfg  
 This is where you'll likely spend most of your time tuning the MMU. The bulk of what the MMU does is controlled here. So, grab a cup of coffee, get ready, and let's dive in!
 
 ---
-#### save_variables
+## save_variables
 `filename: /home/pi/printer_data/config/mmu/mmu_vars.cfg`
 This is where Happy Hare saves all the variables and status information (remember, it's a state machine) for the operation of the MMU. You'll likely keep the default unless you have a super modified klipper install, in which case you probably have that all figured out anyway.
 
 ---
-
-#### _MMU_SOFTWARE_VARS
+## _MMU_SOFTWARE_VARS
 This section controls the behavior of the start up and finalization of a print through Happy Hare. In [this document](https://github.com/moggieuk/Happy-Hare/blob/main/doc/slicer_setup.md), the operation and setup of the proper macro calls are explained in great detail. Since setting up the slicer is outside the scope of this document, be sure to read up there and get a good understanding of things before you edit this section.
 
 `variable_user_pre_initialize_extension`  this tells Happy Hare what to use for your homing routine. Typically `G28`.
@@ -53,7 +52,7 @@ For more detailed info [see this document.](https://github.com/moggieuk/Happy-Ha
 Usually `True`.
 
 ---
-#### _MMU_STATE_VARS
+## _MMU_STATE_VARS
 This section allows you to extend the functionality of Happy Hare with custom commands made after an action is performed, the state of the MMU has changed, or the gate map has changed. A good explaination of what all this means is [here.](https://github.com/moggieuk/Happy-Hare/blob/main/doc/macro_customization.md)
 
 `variable_user_action_changed_extension` runs a command or macro after Happy Hare executes an action.
@@ -67,7 +66,7 @@ As an example, if you have the [Klipper LED Effect module](https://github.com/ju
 (Don't do this unless you want anyone watching to have a siezure though. Just saying.)
 
 ---
-#### _MMU_LED_VARS
+## _MMU_LED_VARS
 This section controls the MMU LEDs. This does not affect any of the printer LEDs controlled by the Klipper LED Effect module](https://github.com/julianschill/klipper-led_effect)
 
 `variable_led_enable` allows Happy Hare to use the MMU leds. `True` if you have LEDs on the MMU.
@@ -89,7 +88,7 @@ This section controls the MMU LEDs. This does not affect any of the printer LEDs
 `variable_empty_light` defines the color used for an empty gate.
 
 ---
-#### _MMU_SEQUENCE_VARS
+## _MMU_SEQUENCE_VARS
 These control the movement of the toolhead during a tool change.  
 If `enable_park` is `False` all movement during a tool change is disabled during a print except when handling a filament runout where `enable_runout_park` controls parking. This allows for parking the toolhead only for filament runout handling or excludes parking the toolhead due to filament runout.  
 Parking the tool head when not printing is controlled by `enable_standalone_park`.  
@@ -128,7 +127,7 @@ The following are similar to `_MMU_STATE_VARS` and allow user customization base
 `variable_user_post_load_extension` runs a command or macro after Happy Hare executes post-load logic.
 
 ---
-#### _MMU_CUT_TIP_VARS
+## _MMU_CUT_TIP_VARS
 description: Happy Hare toolhead tip cutting macro configuration variables
 gcode: # Leave empty
 
