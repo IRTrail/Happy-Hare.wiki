@@ -1,6 +1,7 @@
 ### mmu_hardware.cfg
 This is where all the user adjustable hardware based parameters are stored. Things that relate to the actual physical parts of the MMU unit.
 #### Gear Stepper Setup
+---
 The first item you'll see in `mmu_hardware.cfg` is the gear stepper configuration section. The gear stepper is the motor that drives the filament through the MMU. There are various mechanisms which accomplish this based on the MMU type. However, they all have a motor that provides the force to move the filament. This section is where you set that up. It's very similar to the rest of Klipper motor and driver setup. [Klipper's documentaton](https://www.klipper3d.org/TMC_Drivers.html) has a pretty good explanation of how the driver settings work. 
 The defaults are fairly good for most setups. We'll go ahead and walk through the settings anyway:  
 
