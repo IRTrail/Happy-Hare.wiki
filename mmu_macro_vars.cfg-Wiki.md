@@ -1,3 +1,4 @@
+
 # mmu_macro_vars.cfg  
 This is where you'll likely spend most of your time tuning the MMU. The bulk of what the MMU does is controlled here. So, grab a cup of coffee, get ready, and let's dive in!
 
@@ -10,7 +11,7 @@ This is where Happy Hare saves all the variables and status information (remembe
 ## _MMU_SOFTWARE_VARS
 This section controls the behavior of the start up and finalization of a print through Happy Hare. In [this document](https://github.com/moggieuk/Happy-Hare/blob/main/doc/slicer_setup.md), the operation and setup of the proper macro calls are explained in great detail. Since setting up the slicer is outside the scope of this document, be sure to read up there and get a good understanding of things before you edit this section.
 
-`variable_user_pre_initialize_extension`  this tells Happy Hare what to use for your homing routine. Typically `G28`.
+`variable_user_pre_initialize_extension`  This is called by `_MMU_START_SETUP` assuming you use the recommended Happy Hare start macros. You can use this extension to do a conditional home, set the printer LED status, or to put the printer into a certain state at the initiation of the print.
 
 `variable_octoprint_compat`  allows Happy Hare to communicate via the Octoprint mechanism. Usually `True`.
 
@@ -110,7 +111,7 @@ If parking is enabled, `restore_xy_pos` allows toolhead x,y position restoration
 
 `variable_lift_speed` tells Happy Hare how fast to move Z during a Z hop.
 
-`variable_auto_home` tells Happy Hare to automatically home, if necessary.
+`variable_auto_home` tells Happy Hare to automatically home, if necessary. This only homes the X and Y axes so the sequence macros can park the toolhead. It's called, if necessary, at toolhead load or unload.
 
 `variable_park_after_form_tip` set to `True` delays moving the tool head to the park position. Use this for tip cutting to allow Happy Hare to move to the filament cutting position (if you have filament cutting enabled) before parking. Otherwise, Happy Hare sends the tool head directly to the parking position and makes extra movements on filament cutting. Recommended to be `True` if cutting filament tips, or `False` if forming filament tips.
 
@@ -128,74 +129,137 @@ The following are similar to `_MMU_STATE_VARS` and allow user customization base
 
 ---
 ## _MMU_CUT_TIP_VARS
-description: Happy Hare toolhead tip cutting macro configuration variables
-gcode: # Leave empty
+These are all the variables which control the tip cutting procedure. There's quite a few, but most of them are pretty self-explanatory.
 
-variable_restore_position       : True		; True = return to initial position, False = don't return
-variable_blade_pos              : 61.03		; Distance in mm from internal nozzle tip
-variable_retract_length         : 32.03		; (5mm less than 'blade_pos' is a good starting point)
-variable_simple_tip_forming     : True		; True = Perform simple tip forming, False = skip
-variable_pin_loc_xy             : 7.5, 347	; x,y coordinates of depressor pin
-variable_pin_park_x_dist        : 5.0		; Distance in mm
-variable_pin_loc_x_compressed   : 0.8		; x coordinate
-variable_rip_length             : 1.0		; Distance in mm to retract to aid lever decompression (>= 0)
-variable_rip_speed              : 3		; Speed mm/s
-variable_pushback_length        : 31.03		; Distance in mm
-variable_pushback_dwell_time    : 0		; Time in ms to dwell after the pushback
-variable_travel_speed           : 150		; Speed mm/s
-variable_cut_fast_move_speed    : 32		; Speed mm/s
-variable_cut_slow_move_speed    : 8		; Speed mm/s
-variable_evacuate_speed         : 150		; Speed mm/s
-variable_cut_dwell_time         : 50		; Time in ms to dwell at the cut point
-variable_cut_fast_move_fraction : 1.0		; Fraction of the move that uses fast move 
-variable_extruder_move_speed    : 25		; Speed mm/s for all extruder movement
-variable_safe_margin_xy         : 30, 30	; Approx toolhead width +5mm, height +5mm)
-variable_gantry_servo_enabled   : False		; True = enabled, False = disabled
-variable_gantry_servo_down_angle: 55		; Angle for when pin is deployed
-variable_gantry_servo_up_angle  : 180		; Angle for when pin is retracted
+`variable_restore_position` When set to `True` the toolhead will return to the initial position it was at before the cut tip procedure started. This is typically at the purge location. If turned off, it will move to the next position after completing the tip cut.  
+With this left to true, the toolhead will move something like:  
+Print > Purge Position > Filament Cut Position > Purge Position > Park position > Swap filament > Purge position > Purge > Print  
 
-[gcode_macro _MMU_FORM_TIP_VARS]
-description: Happy Hare tip forming macro configuration variables
-gcode: # Leave empty
+With it disabled the sequence will look like:  
+Print > Purge Position > Filament Cut Position > Park position > Swap filament > Purge position > Purge > Print  
+ 
+`variable_blade_pos` This is the distance from the internal nozzle tip to the filament cutting blade. Happy Hare uses this to determine how much filament is left in the hot end after the cutting procedure. This distance can be measured in CAD, [retrieved from the list Happy Hare has](https://github.com/moggieuk/Happy-Hare/blob/main/doc/configuration.md), or measured directly.  
 
-variable_ramming_volume            : 0		; Volume in mm^3, 0 = disabled (optionally let slicer do it)
-variable_ramming_volume_standalone : 0		; Volume in mm^3, 0 = disabled
-variable_toolchange_temp        : 0		; 0 = don't change temp, else temp to set
-variable_toolchange_fan_assist  : False		; Whether to use part cooling fan for quicker temp change
-variable_toolchange_fan_speed   : 50		; Fan speed % if using fan_assist enabled
-variable_unloading_speed_start  : 80		; Speed in mm/s for initial fast movement
-variable_unloading_speed        : 18		; Speed in mm/s for slow move to cooling zone
+To measure directly, it is suggested to install a new, never used, nozzle in your hot end. Then, with  the hot end cold, insert filament until it bottoms out on the inside of the nozzle. Lightly depress the filament cutting arm (enough to mark the filament, don't cut it completely) then take the piece of filament out and measure the distance from the tip of the filament to the mark left by the blade. That will get you very close to the correct result. 
 
+`variable_retract_length` This is how far Happy Hare will retract the filament before cutting the tip off. This should be as close to the blade position as possible, while still giving a clean cut tip. Generally, about 5mm less than `variable_blade_pos` is a good starting point. This will have an impact on how much filament needs to be purged after a swap. If it is set to just trim the very tip of the filament off, then the purge will only need to clear a minimal amount of filament. Mostly what's left in the melt pool at the nozzle. If it is set conservatively, there will be more filament left to purge out after a swap. Therefore, it's worth taking some time to tune this parameter for efficient filament use.  
 
-variable_cooling_tube_position  : 35		; Start of cooling tube. DragonST:35, DragonHF:30, Mosquito:30, Revo:35, RapidoHF:43
-variable_cooling_tube_length    : 10		; Movement length. DragonST:15, DragonHF:10, Mosquito:20, Revo:10, RapidoHF:22
-variable_initial_cooling_speed  : 10		; Inital slow movement (mm/s) to solidify tip and cool string if formed
-variable_final_cooling_speed    : 50		; Fast movement (mm/s) Too fast: tip deformation on eject, Too Slow: long string/no seperation
-variable_cooling_moves          : 4		; Number of back and forth cooling moves to make (2-4 is a good start)
+`variable_simple_tip_forming` This enables Happy Hare to perform some simple cooling moves before cutting the filament tip. If you have trouble with the filament tip sticking in the hot end after a cut, you can enable this to help.  
 
+`variable_pin_loc_xy` This is the X and Y coordinate of the depressor pin for your tip cutting device.  The cutter arm just touches the depressor pin at this location.  
 
-variable_use_skinnydip          : False		; True = enable skinnydip, False = skinnydip move disabled
-variable_skinnydip_distance     : 30		; Distance to reinsert filament into hotend starting from end of cooling tube
-variable_dip_insertion_speed    : 30		; Medium/Slow insertion speed mm/s - Just long enough to melt the fine hairs, too slow will pull up molten filament
-variable_dip_extraction_speed   : 70		; Speed mm/s - Around 2x Insertion speed to prevents forming new hairs
-variable_melt_zone_pause        : 0		; Pause if melt zone in ms. Default 0
-variable_cooling_zone_pause     : 0		; Puase if cooling zone after dip in ms. Default 0
-variable_use_fast_skinnydip     : False		; False = Skip the toolhead temp change wait during skinnydip move
-variable_parking_distance       : 0		; Position mm to park the filament at end of tip forming, 0 = leave where filament ends up after tip forming
-variable_extruder_eject_speed   : 25		; Speed mm/s used for parking_distance (and final_eject when testing)
+`variable_pin_park_x_dist` This position is set as a safety buffer so the toolhead will move to this location before cutting instead of directly to the depressor pin. It makes sure the tool head approaches the depressor from the correct direction. The recommended distance is about 5mm.  
 
-[gcode_macro _MMU_CLIENT_VARS]
-description: Happy Hare client macro configuration variables
-gcode: # Leave empty
+`variable_pin_loc_x_compressed` This is the position where the blade is fully depressed and the filament is cut. Set this one carefully. Setting it incorrectly will either lead to filament not being fully cut or causing excessive force on the filament depressor pin.  
 
-variable_retract                : 1.0		; Distance in mm to retract on pause or cancel
-variable_retract_speed          : 2000		; Speed mm/s of retraction movement
-variable_unretract              : 1.0		; Distance in mm to extruder to undo retraction
-variable_unretract_speed        : 30		; Speed mm/s of extrusion movement
-variable_user_pause_extension   : ''		; Executed after the klipper base pause
-variable_user_resume_extension  : ''		; Executed before the klipper base resume
-variable_user_cancel_extension  : ''		; Executed before the klipper base cancel_print
+`variable_rip_length` and `variable_rip_speed` are the distance and speed to move the toolhead away from the depressor to ensure the cutter arm doesn't get stuck. A short and quick move is best here. Recommend something like 1mm at 5mm/s.  
 
+`variable_pushback_length` After cutting the filament, Happy Hare will push the tip back into the hot end by this distance. The goal is to get the remnant tip back close to the melt pool so it stays semi liquid and doesn't clog the hot end. Set too high, this will cause oozing. Set too low, it can cause clogging. Usually about 1mm less than `variable_retract_length` is a good starting point.  
+
+`variable_pushback_dwell_time` is how long Happy Hare pauses before it pulls the filament back out for the swap.  
+
+The following are speeds related settings for tip cutting. If the cut speed is too fast, the steppers can lose steps and cause print problems such as layer shifts. If not fast enough, you'll add a lot of time to the filament swap.
+Here's the basic algorithm for filament cutting:
+ - First make a fast move to build momentum put the blade in initial contact with the filament.
+- Make a slow move pushing the blade through the filament.  
+
+`variable_travel_speed` The speed at which the toolhead moves to `variable_pin_loc_xy` + the offset `variable_pin_park_x_dist`. This is a proto-rapid move.  
+
+`variable_cut_fast_move_speed` This is the speed at which the toolhead traverses the `variable_pin_loc_xy` distance from the position determined by `variable_pin_park_x_dist`.
+
+`variable_cut_slow_move_speed` This determines the speed between `variable_pin_loc_xy` and `variable_pin_loc_x_compressed`. It is the slow speed with which the filament is cut.  
+
+`variable_evacuate_speed` is the fast speed which the toolhead "rips" away from the depressor pin allowing the cutting arm to "snap" back into place.  
+
+`variable_cut_dwell_time` is how long the toolhead stays in the `variable_pin_loc_x_compressed` position.  
+
+`variable_cut_fast_move_fraction` is how much of the rip movement is done at `variable_cut_fast_move_speed` vs. `variable_cut_slow_move_speed` upon ripping away from the depressor pin.  
+
+`variable_extruder_move_speed` is how fast Happy Hare makes extruder movements during filament cutting.  
+
+`variable_safe_margin_xy` is a "box" around the depressor pin which the toolhead will make slower moves. Setting this to the size of your toolhead plus a couple millimeters is good. This is a comma separated tuple. (For example: 30,30) 
+
+`variable_gantry_servo_enabled` tells Happy Hare whether your depressor pin has a servo which moves the pin out of the way while printing. If it is a fixed pin, set to `False`.  
+
+`variable_gantry_servo_down_angle` is the down, or in use, position of the depressor pin servo.  
+
+`variable_gantry_servo_up_angle` is the retracted position of the depressor pin servo.
+
+## _MMU_FORM_TIP_VARS
+These are all the parameters which control Happy Hare's implementation of tip forming. Most of these are similar to the parameters which most slicers use for tip forming. Indeed, it is up to you to determine whether to use Happy Hare or the slicer for tip forming. However, Happy Hare is set up to be convenient and more centralized than using slicer settings.  
+
+`variable_ramming_volume` is the amount of filament in mm^3 which is rammed into the nozzle to cool the melt pool enough to form a tip.  
+
+`variable_ramming_volume_standalone` is the same as above, but for filament swaps not in a print.  
+
+`variable_toolchange_temp` is the temperature Happy Hare will set the nozzle to for a filament swap. Use zero (0) to indicate no change.  
+
+`variable_toolchange_fan_assist` allows Happy Hare to turn on the part cooling fan to help speed nozzle cooling if `variable_toolchange_temp` is lower than printing temp.  
+
+`variable_toolchange_fan_speed` is how much fan Happy Hare should use to help cool the nozzle. This is a percentage parameter. So using `50` indicates 50% or half speed.  
+
+`variable_unloading_speed_start` is the speed of the initial fast move for the tip forming procedure.  
+
+`variable_unloading_speed` is the speed after `variable_unloading_speed_start` which Happy Hare uses to move the filament into the cooling zone.  
+
+`variable_cooling_tube_position` This is the start position of the cooling tube. Recommended values are:  
+DragonST: 35  
+DragonHF: 30  
+Mosquito: 30  
+Revo: 35  
+RapidoHF: 43  
+
+`variable_cooling_tube_length` is the length of the cooling tube. Recommended values are:  
+DragonST: 15  
+DragonHF: 10  
+Mosquito: 20  
+Revo: 10  
+RapidoHF: 22  
+
+`variable_initial_cooling_speed`is the initial slow movement (mm/s) to solidify the tip and cool the string if formed.  
+
+`variable_final_cooling_speed` is the fast movement (mm/s) speed for tip forming.  If too fast, the tip will deform while ejecting. If too slow there will be long strings and no separation from the melt pool, leaving a string with a blob on the end of the string.  
+
+`variable_cooling_moves` is the number of back-and-forth cooling moves to make. 2-4 cooling moves is a good place to start.  
+
+`variable_use_skinnydip` enables "skinny dip" movement. Skinny dip pushes the sting on the end of the filament tip back in the melt pool quickly and for a short time to melt the string off the tip. So, if you see lots of stringing on your formed tips, this may be an option.  
+
+`variable_skinnydip_distance` is the distance to reinsert filament into hotend starting from end of cooling tube. Not enough and there will still be strings, too much and you'll pick up blobs on the end of your filament tip from the melt pool.  
+
+`variable_dip_insertion_speed` is a medium to slow insertion speed, just long enough to melt the fine hairs, too slow will pull up molten filament.  
+
+`variable_dip_extraction_speed` should be around 2x Insertion speed to prevents forming new hairs.  
+
+`variable_melt_zone_pause` how long to pause in the melt zone during a skinny dip move.  
+
+`variable_cooling_zone_pause` is how long to pause in the cooling tube after a skinny dip move.  
+
+`variable_use_fast_skinnydip` tells Happy Hare to skip changing nozzle temperature during skinny dip moves.  
+
+`variable_parking_distance` is the parking position of the filament at the end of tip forming. Setting this to zero (0) will leave the filament wherever it ends up after tip forming.  
+
+`variable_extruder_eject_speed` is the speed used to move the filament to  `variable_parking_distance`.
+
+## _MMU_CLIENT_VARS
+These are variables used in general print and MMU moves.  
+
+`variable_retract`is the distance Happy Hare retracts when it (or you) initiates a pause.  
+
+`variable_retract_speed`the speed of the above retraction movement.  
+
+`variable_unretract` the distance Happy Hare will unretract after resuming.  
+
+`variable_unretract_speed` is the speed Happy Hare will unretract.  
+
+`variable_user_pause_extension` is any command or code you want executed after a base pause.  
+
+`variable_user_resume_extension` any command or code you want executed before a base resume.  
+
+`variable_user_cancel_extension` any command or code you want executed before a base cancel.
+
+The following are alias macros for tool change (filament swap) commands:  
+
+```
 [gcode_macro T0]
 gcode: MMU_CHANGE_TOOL TOOL=0
 [gcode_macro T1]
@@ -212,5 +276,10 @@ gcode: MMU_CHANGE_TOOL TOOL=5
 gcode: MMU_CHANGE_TOOL TOOL=6
 [gcode_macro T7]
 gcode: MMU_CHANGE_TOOL TOOL=7
+```  
 
+That about sums it up. That's a lot to take in, so take your time and drink lots of coffee. You'll get there in time!
 
+<p align="center">
+<img src=https://c.tenor.com/SRXVjEfik0EAAAAM/goodmorning-coffeetime.gif />
+</p>
