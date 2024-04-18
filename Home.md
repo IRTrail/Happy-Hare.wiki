@@ -41,7 +41,7 @@ Supported MMU types:
 ### General overview of the configuration and setup process:
 
 ```mermaid
-flowchart RL
+flowchart LR
  subgraph subB["Installation Steps"]
     direction RL
         B1[/"MMU Type"/]
