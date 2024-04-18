@@ -1,89 +1,100 @@
-########################################################################################################################
-# Happy Hare main configuration parameters for the klipper module
-#
-# EDIT THIS FILE BASED ON YOUR SETUP
-#
-# Note that macro configuration is specifed separately in 'mmu_macro_vars.cfg'.
-# Full details in https://github.com/moggieuk/Happy-Hare/tree/main/doc/configuration.md
-#
-[mmu]
-happy_hare_version: 2.51	# Don't mess, used for upgrade detection
-#
-# The vendor and version config is important to define the capabilities of the MMU and basic CAD dimensions. These can
-# all be overridden with the `cad` parameters detailed in the documentation but the vendor setting saves time.
-#
-# ERCF
-# 1.1 original design, add "s" suffix for Sprigy, "b" for Binky, "t" for Triple-Decky
-#     e.g. "1.1sb" for v1.1 with Springy mod and Binky encoder
-#
-# 2.0 new community ERCFv2
-#
-# Tradrack
-# 1.0 add "e" if using encoder is fitted
-#
-# Prusa
-#  - Comming soon (use Other for now)
-#
-# Other
-#  - Generic setup that will require further customization of 'cad' parameters. See doc and section at the end
-#
-mmu_vendor: ERCF			# MMU family
-mmu_version: 2.0			# MMU hardware version number (add mod suffix documented above)
-mmu_num_gates: 8 			# Number of selector gates
+### mmu_parameters.cfg
+This file contains the Happy Hare main configuration parameters for the Klipper module. Here is where we'll setup and adjust the hardware configuration of your particular MMU, the various parameters that control the hardware and lots of other neat stuff. Let's dig in.
+
+Just a note that macro configuration is discussed in [mmu_macro_vars.cfg](https://github.com/IRTrail/Happy-Hare/wiki/mmu_macro_vars.cfg-Wiki).  
+
+Furthermore, for all the nitty gritty details, head over to [the main configuration document.](https://github.com/moggieuk/Happy-Hare/tree/main/doc/configuration.md) We're only doing a high-level pass here, just to get you going.
+
+```
+Most of these settings will be set up when running the Happy Hare install script (./install.sh -i). Most likely, you'll just need to tweak these settings.
+```
+
+#### Happy Hare software version
+`happy_hare_version` just helps the developers keep track of which version you're using and provides some error checking.  
+
+The vendor and version config are important to define the capabilities of the MMU and basic CAD dimensions. These can all be overridden with the `cad` parameters detailed in the documentation but the vendor setting saves time.  
+
+The following is a basic description of the main types of MMU supported by Happy Hare.
+- ERCF
+-- 1.1 original ERCF design. For the various mods typically in use, add "s" suffix for Sprigy, "b" for Binky, "t" for Triple-Decky. For example, "1.1sb" for v1.1 with Springy mod and Binky encoder.
+-- 2.0 denotes the new community ERCFv2.
+- Tradrack
+-- 1.0 add "e" if an encoder is fitted.
+- Prusa
+-- Coming soon (use Other for now).
+- Other
+-- Generic setup that will require further customization of 'cad' parameters. See the main configuration document](https://github.com/moggieuk/Happy-Hare/tree/main/doc/configuration.md) and the section at the end of the configuration file for more help.
+
+`mmu_vendor` This is where you'll put your MMU vendor. ERCF, Tradrack, Other.  
+
+`mmu_version` This is the version of your MMU. I.e. 2.0 for ERCF 2.0, or 1.0 for Tradrack 1.0.  
+
+`mmu_num_gates` This is where you tell Happy Hare how many gates are in your MMU.  
+
+#### MMU Limits
+ This section defines the physical limits of your MMU. These settings are respected regardless of individual speed settings configured later on in the config file.
+
+`gear_max_velocity` This sets the maximum speed the MMU will feed filament. The `gear` is what engages with the filament to make it move, and the `gear stepper` is what powers it. Thus, setting this to 300 will ensure your MMU doesn't ever try to push faster than 300mm/s.  
+
+`gear_max_accel` This is the never exceed acceleration for the gear motor. Setting this too high can lead to the gear stepper losing steps and causing the filament to get stuck halfway in the bowden tube. Be careful here.  
+
+`selector_max_velocity` This is the never exceed speed of the selector cart. Since this doesn't have to move very far, a reasonable speed is good. It doesn't have to be lightning fast.  
+
+`selector_max_accel` This is never exceed acceleration of the selector cart. It's ok to set this at a reasonable level as well. Usually about 2-3 times the selector maximum velocity.
 
 
-# MMU Limits -----------------------------------------------------------------------------------------------------------
-#
-# Define the physical limits of your MMU. These setings will be respected regardless of individual speed settings.
-#
-gear_max_velocity: 300			# Never to be exceeded gear velocity regardless of specific parameters
-gear_max_accel: 1500			# Never to be exceeded gear accelaration regardless of specific parameters
-selector_max_velocity: 250		# Never to be exceeded selector velocity regardless of specific parameters
-selector_max_accel: 1200		# Never to be exceeded selector accelaration regardless of specific parameters
+### Servo configuration
+This sets the angle of the servo in three named positions.
+ - up   = tool is selected, and filament is allowed to freely move through gate.
+ - down = to grip filament.
+ - move = ready the servo for selector movement (optional - defaults to up).  
+
+For Happy Hare V2.4 and on, these positions are only for initial setup. They are replaced with calibrated servo positions in `mmu_vars.cfg`
+
+*Note that leaving the servo active when down can stress the electronics and is not recommended. Trust me. You'll let the magic smoke out of your servo or control board.*
+
+`servo_up_angle` This sets the servo position in the up position. This is sometimes used to release the filament trap so the filament can move smoothly through the filament block. Of course, if your MMU synchronizes the gear movement with the extruder, the up position is rarely used. However, if your extruder does all the work of pulling the filament during a print, you'll want to make sure this is set properly.
+
+`servo_down_angle` This is the position which engages the filament drive gears. This position should be set well. You don't want to overshoot, or the servo will bounce back after engaging. You also don't want to undershoot, or the gears won't fully engage. The goal is to make the servo move into position perfectly, then the arm stays there when the servo command ends.
+
+`servo_move_angle` This is the position used to clear the servo arm out of the way and allow the selector to move freely.
+
+`servo_duration` This is the duration of PWM burst sent to servo which automatically turns off after the timer expires. Setting `servo_active_down` set to 1 (*don't, seriously, just don't*) will essentially set this value to infinity.
+
+`servo_dwell` This is the minimum time allowed for the servo to complete a movement before Happy Hare can move the servo again. It gives the servo time to get where it's going before being told to move somewhere else. Half a second or so is fine here.
+
+`servo_active_down` __NO!__ Don't use this unless you have a __very__ robust servo and servo power supply. We're talking high end RC servos and a separate PSU. A $20 servo and buck converter won't suffice. Plus, if the servo positions are set up well, and the MMU is built and designed well, it's usually not necessary.
+
+`servo_buzz_gear_on_down` This wiggles the gear motor to help the gears engage while the servo is moving into the down position. It keeps the gears from being aligned toot to tooth and stalling the servo. Usually, 3-5 wiggles are enough. You can do more though. If wiggles are your thing. No judgement.
 
 
-# Servo configuration  -------------------------------------------------------------------------------------------------
-#
-# Angle of the servo in three named positions
-#   up   = tool is selected and filament is allowed to freely move through gate
-#   down = to grip filament
-#   move = ready the servo for selector move (optional - defaults to up)
-# V2.4 on: These positions are only for initial config they are replaced with calibrated servo positions in `mmu_vars.cfg`
-#
-# Note that leaving the servo active when down can stress the electronics and is not recommended with EASY-BRD or ERB board
-# unless the 5v power supply has been improved and it is not necessary with standard ERCF builds
-# Make sure your hardware is suitable for the job!
-#
-servo_up_angle: 30			# ERCF: MG90S: 30  ; SAVOX SH0255MG: 140 ; Tradrack: 145
-servo_down_angle: 90			# ERCF: MG90S: 140 ; SAVOX SH0255MG: 30  ; Tradrack: 1
-servo_move_angle: 30			# Optional angle used when selector is moved (defaults to up position)
-servo_duration: 0.2			# Duration of PWM burst sent to servo (automatically turns off)
-servo_dwell: 0.5			# Minimum time given to servo to complete movement prior to next move
-servo_active_down: 0			# CAUTION: 1=Force servo to stay active when down, 0=Release after movement
-servo_buzz_gear_on_down: 3		# Whether to "buzz" the gear stepper on down to aid engagement
+### Logging
+This controls how much information Happy Hare saves in the logs. Most likely, if you ask for help, one of the team will ask for a log file. Here, you can control what goes into the console log (`log_level)` and log file (`log_file_level`).
+`log_level` and `log_file_level` can be set to one of the following.
+- 0 = essential
+- 1 = info
+- 2 = debug
+-  3 = trace
+-  4 = stepper moves  
 
+Generally, you can keep console logging to a minimal while still sending debug output to the mmu.log file. Increasing the console log level is only really useful during initial setup to save having to constantly open the log file.
 
-# Logging --------------------------------------------------------------------------------------------------------------
-#
-# log_level & logfile_level can be set to one of (0 = essential, 1 = info, 2 = debug, 3 = trace, 4 = stepper moves)
-# Generally you can keep console logging to a minimal whilst still sending debug output to the mmu.log file
-# Increasing the console log level is only really useful during initial setup to save having to constantly open the log file
-#
-log_level: 1
-log_file_level: 3			# Can also be set to -1 to disable log file completely
-log_statistics: 1 			# 1 to log statistics on every toolchange (default), 0 to disable (but still recorded)
-log_visual: 1				# 1 log visual representation of filament, 0 = disable
-log_startup_status: 1			# Whether to log tool to gate status on startup, 1 = summary (default), 2 = full, 0 = disable
+`log_level` sets the amount of information sent to the console.
+`log_file_level` sets the amount of information saved in the log file. This can also be set to -1 to disable log file completely.
 
+`log_statistics` set to `1` will log statistics to the console on every tool change. Set to `0` will disable output to the console, but still records to the log file.
 
-# Movement speeds ------------------------------------------------------------------------------------------------------
-#
-# Long moves are faster than the small ones and used for the bulk of the bowden movement. Note that you can set two fast
-# load speeds depending on whether MMU thinks it is pulling from the buffer or from the spool. It is often helpful to
-# use a lower speed when pulling from the spool because more force is required to overcome friction and this prevents
-# loosing steps. 100mm/s should be "quiet" with the NEMA14 motor but you can go lower for really low noise
-# NOTE: Encoder cannot keep up much above 350mm/s so make sure 'bowden_apply_correction' is off at very high speeds!
-#
+`log_visual` set to `1` will output a visual representation of the filament progress during a tool change to the console.
+<p align=center><img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/4d1e2e88-c107-4594-8962-fc172421a4e0" alt="" width="699" height="239" /></p>  
+
+`log_startup_status` set to `1` will log tool to gate status on startup.
+- 1 = summary (default)
+- 2 = full
+- 0 = disable
+
+### Movement speeds
+Long moves are faster than the small ones and used for the bulk of the bowden movement. Note that you can set two fast  load speeds depending on whether MMU thinks it is pulling from the buffer or from the spool. It is often helpful to use a lower speed when pulling from the spool because more force is required to overcome friction, and this prevents losing steps. 100mm/s should be "quiet" with the NEMA14 motor, but you can go lower for really low noise NOTE: Encoder cannot keep up much above 350mm/s so make sure 'bowden_apply_correction' is off at very high speeds!
+
 gear_from_buffer_speed: 400		# mm/s Normal speed when loading filament. Conservative is 100mm/s, Max around 300mm/s
 gear_from_buffer_accel: 600		# Normal accelaration when loading filament
 gear_from_spool_speed: 80		# mm/s Use (lower) speed when loading for the first time (i.e. pulling from spool)
