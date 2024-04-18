@@ -1,4 +1,4 @@
-### mmu_parameters.cfg
+## mmu_parameters.cfg
 This file contains the Happy Hare main configuration parameters for the Klipper module. Here is where we'll setup and adjust the hardware configuration of your particular MMU, the various parameters that control the hardware and lots of other neat stuff. Let's dig in.
 
 Just a note that macro configuration is discussed in [mmu_macro_vars.cfg](https://github.com/IRTrail/Happy-Hare/wiki/mmu_macro_vars.cfg-Wiki).  
@@ -9,7 +9,7 @@ Furthermore, for all the nitty gritty details, head over to [the main configurat
 Most of these settings will be set up when running the Happy Hare install script (./install.sh -i). Most likely, you'll just need to tweak these settings.
 ```
 
-#### Happy Hare software version
+### Happy Hare software version
 `happy_hare_version` just helps the developers keep track of which version you're using and provides some error checking.  
 
 The vendor and version config are important to define the capabilities of the MMU and basic CAD dimensions. These can all be overridden with the `cad` parameters detailed in the documentation but the vendor setting saves time.  
@@ -31,7 +31,7 @@ The following is a basic description of the main types of MMU supported by Happy
 
 `mmu_num_gates` This is where you tell Happy Hare how many gates are in your MMU.  
 
-#### MMU Limits
+### MMU Limits
  This section defines the physical limits of your MMU. These settings are respected regardless of individual speed settings configured later on in the config file.
 
 `gear_max_velocity` This sets the maximum speed the MMU will feed filament. The `gear` is what engages with the filament to make it move, and the `gear stepper` is what powers it. Thus, setting this to 300 will ensure your MMU doesn't ever try to push faster than 300mm/s.  
