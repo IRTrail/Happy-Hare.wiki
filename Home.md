@@ -41,35 +41,36 @@ Supported MMU types:
 ### General overview of the configuration and setup process:
 
 ```mermaid
-flowchart LR
-    A[Fully Built ERCF] --> B
-    B(Software Installation) ---> C
-    C(Configuration Files) --> D
-    D(Hardware Calibration) --> E
-    E(Slicer Setup) --> F
-    F(Final Setup) --> G
-    F --> H
-    F --> I
-    F --> J
-    G(Process Tuning)
-    H(Blobifier)
-    I(EREC)
-    J(Customization)
+flowchart TD
+ subgraph subB["Installation Steps"]
+    direction RL
+        B1[/"MMU Type"/]
+        B2[/"Filament Blocks"/]
+        B3[/"Number of Gates"/]
+        B4[/"Control Board Type"/]
+        B5[/"Control Board Address"/]
+        B6[/"Selector Touch Operation"/]
+        B7[/"LED Options"/]
+        B8[/"Servo Options"/]
+        B9[/"Clog Detection"/]
+        B10[/"Tool Gate Mapping"/]
+        B11[/"Finalization"/]
+  end
+ subgraph subC["Configuration Files"]
+    direction LR
+        C1[/"/base/mmu.cfg"/]
+        C2[/"/base/mmu_hardware.cfg"/]
+        C3[/"/base/mmu_macro_vars.cfg"/]
+        C4[/"/base/mmu_parameters.cfg"/]
+  end
+    A["Fully Built MMU"] --> B("Software Installation")
+    B ---> C("Configuration Files Setup")
+    C --> D("Hardware Calibration")
+    D --> E("Slicer Setup")
+    E --> F("Final Setup")
+    F --> G("Process Tuning") & H("Blobifier") & I("EREC") & J("Customization")
     B --- subB
-        subgraph subB [Installation Steps]
-            direction LR
-            B1[/MMU Type/]
-            B2[/Filament Blocks/]
-            B3[/Number of Gates/]
-            B4[/Control Board Type/]
-            B5[/Control Board Address/]
-            B6[/Selector Touch Operation/]
-            B7[/LED Options/]
-            B8[/Servo Options/]
-            B9[/Clog Detection/]
-            B10[/Tool Gate Mapping/]
-            B11[/Finalization/]
-        end
+    C --- subC
 ```
 On the right of the page is an index of pages for each step in the process. Navigate to them for a breakout description of the step and instructions to accomplish each step.
 
