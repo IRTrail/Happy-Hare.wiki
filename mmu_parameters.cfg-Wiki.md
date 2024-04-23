@@ -1,3 +1,4 @@
+
 ## mmu_parameters.cfg
 This file contains the Happy Hare main configuration parameters for the Klipper module. Here is where we'll setup and adjust the hardware configuration of your particular MMU, the various parameters that control the hardware and lots of other neat stuff. Let's dig in.
 
@@ -92,122 +93,119 @@ Generally, you can keep console logging to a minimal while still sending debug o
 - 2 = full
 - 0 = disable
 
-### Movement speeds
-Long moves are faster than the small ones and used for the bulk of the bowden movement. Note that you can set two fast  load speeds depending on whether MMU thinks it is pulling from the buffer or from the spool. It is often helpful to use a lower speed when pulling from the spool because more force is required to overcome friction, and this prevents losing steps. 100mm/s should be "quiet" with the NEMA14 motor, but you can go lower for really low noise NOTE: Encoder cannot keep up much above 350mm/s so make sure 'bowden_apply_correction' is off at very high speeds!
+### Movement speeds, accelerations, and distances
+Here is where you'll define the MMU movement speeds, accelerations, and distances. Similar to adjusting the speeds and acceleration in your printer, these will dramatically affect the way your MMU performs.
 
-gear_from_buffer_speed: 400		# mm/s Normal speed when loading filament. Conservative is 100mm/s, Max around 300mm/s
-gear_from_buffer_accel: 600		# Normal accelaration when loading filament
-gear_from_spool_speed: 80		# mm/s Use (lower) speed when loading for the first time (i.e. pulling from spool)
-gear_from_spool_accel: 100		# Accelaration when loading from spool
-#
-gear_short_move_speed: 80		# mm/s Speed when making short moves (like incremental retracts with encoder)
-gear_short_move_accel: 600		# Usually the same as gear_from_buffer_accel (for short movements)
-gear_short_move_threshold: 70		# Move distance that controls application of 'short_move' speed/accel
-gear_homing_speed: 50			# mm/s Speed of gear stepper only homing moves (e.g. homing to gate or extruder)
+Let's discuss the differences between the MMU and the printer. The MMU has very long moves compared to the printer. Loading a bowden tube takes single moves in several hundred millimeters if not more than a meter. The typical print move is less than a milimeter. This basically boils down to missing a step on a print move usually is imperceptible or a very mild layer shift. One step in a typical printer move is about 0.2mm. If the printer stalls for one step, you likely won't hear it and only see the result as a minor layer issue. If you've heard a printer stall, it rattles like a diesel engine. This results in large layer shifts because the printer looses steps on several dozen moves, resulting in the bap-bap-bap-bap sound. Now, on the MMU, where one move is very long in comparison, if it looses steps, the sound is more like a high pitched whistle while the motor armature can't synch up with the pulsing magnetic field. Usually this looks like the motor starting to move, then stopping and whistling during the main part of the move, then trying to "catch up" as the controller decelerates the pulses. So, if you hear that long whistle move, that's the MMU gear stepper loosing steps on a single move. Time to adjust your speeds and accelerations.
 
-# Speeds of extruder movement. The 'sync' speeds will be used when gear and extruder steppers are moving in sync
-#
-extruder_load_speed: 16			# mm/s speed of load move inside extruder from homing position to meltzone
-extruder_unload_speed: 16		# mm/s speed of unload moves inside of extruder (very initial move from meltzone is 50% of this)
-extruder_sync_load_speed: 18		# mm/s speed of synchronized extruder load moves
-extruder_sync_unload_speed: 18		# mm/s speed of synchronized extruder unload moves
-extruder_homing_speed: 20		# mm/s speed of extruder only homing moves (e.g. to toolhead sensor)
+Long moves are generally faster than small moves and are used for the bulk of bowden movements. There are two fast  load speeds depending on whether MMU thinks it is pulling from the buffer or from the spool. This can be determined by `MMU_STATUS` and checking for `B` or `S` in the gate output adjacent to the `Avail:` label. `B` denoting that Happy Hare thinks the filament is buffered, and `S` denoting that Happy Hare thinks the buffer is used up and pulling from the spool, through the buffer:
+<p align=center><img src="https://github.com/IRTrail/Happy-Hare/assets/53546870/377aded1-e99b-4265-bb49-40210efd600e" alt="" width="699" height="239" /></p>  
 
-# Selector movement speeds. (Accelaration is defined by physical MMU limits set above and passed to selector stepper driver)
-#
-selector_move_speed: 200		# mm/s speed of selector movement (not touch)
-selector_homing_speed: 60		# mm/s speed of initial selector homing move (not touch)
-selector_touch_speed: 80		# mm/s speed of all touch selector moves (if stallguard configured)
+Lower speeds and accelerations are helpful when pulling from the spool because more force is required to overcome friction. Lower speeds and accelerations prevent losing steps. 100mm/s should be relatively quiet with a NEMA14 motor, but slower is quieter.
 
-# Selector touch (stallguard) operation. If stallguard is configured, then this can be used to switch on touch movement which
-# can detect blocked filament path and try to recover automatically but it is more difficult to set up
-#
-selector_touch_enable: 1		# If selector touch operation configured this can be used to disable it 1=enabled, 0=disabled
+A word of caution. Typically, an encoder cannot handle much more speed than 350mm/s and remain reliable. If your MMU is working well, it's ok to push the speeds and accelerations higher, but keep in mind, too fast will cause issues as well.
 
+#### Gear speeds and accelerations
 
-# Gate loading/unloading -----------------------------------------------------------------------------------------------
-#
-# These setttings control the loading and unloading filament at the gate. The primary options are you use a endstop switch
-# at the gate (ala TradRack) or an encoder (ERCF default).  You can even have both a gate sensor for loading/parking and
-# still use the encoder for other move verification (see advanced 'gate_endstop_to_encoder' option).
-# Note: the `encoder` method, due to the nature of its operation will overshoot a little. This is not a problem in practice
-# because the overshoot will simply be compensated for in the subsequent fast bowden move.
-# 
-# Possible gate_homing_endtop names:
-#   encoder  - Detect filament position using movement of the encoder
-#   mmu_gate - Detect filament using a gate endstop if configured
-#
-gate_homing_endstop: encoder		# Name of gate endstop, "encoder" forces use of encoder for parking
-gate_homing_max: 70			# Maximum move distance to home to the gate (actual move distance for encoder parking)
-gate_unload_buffer: 50			# Amount to reduce the fast unload so that filament doesn't overshoot when parking
-gate_load_retries: 2			# Number of times MMU will attempt to grab the filament on initial load (max 5)
-gate_parking_distance: 11.0 		# Parking postion in the gate (distance back from gate endstop/encoder point)
-gate_endstop_to_encoder: 0		# Distance between gate endstop and encoder (IF both fitted. +ve if encoder after endstop)
+`gear_from_buffer_speed` is the normal loading speed. This is used when `B` is in `MMU_STATUS` output for the gate. Normal speeds are around 100-200mm/s, but on a well tuned MMU higher speeds are possible. Just keep in mind the upper limit.
 
+`gear_from_buffer_accel` acceleration when loading from the buffer. This can be higher as long as the stepper doesn't stall. Usually about 400mm/s^2.
 
-# Bowden tube loading/unloading ----------------------------------------------------------------------------------------
-#
-# In addition to different bowden loading speeds for buffer and non-buffered filament it is possible to detect missed
-# steps caused by "jerking" on a heavy spool. If bowden correction is enabled the driver with "believe" the encoder
-# reading and make correction moves to bring the filament to within the 'bowden_allowable_load_delta' of the end of
-# bowden position (this does require a reliable encoder and is not recommended for very high speed loading >350mm/s)
-#
-bowden_apply_correction: 0		# 1 to enable, 0 disabled. Requires Encoder
-bowden_allowable_load_delta: 20.0	# How close in mm the correction moves will attempt to get to target. Requires Encoder
+`gear_from_spool_speed` should be set somewhat, if not drastically, lower than your `gear_from_buffer_speed`. This is used when Happy Hare thinks the buffer is pulled tight and the filament has to come from the spool. There's likely a lot more drag here, along with the inertia of spinning up the weight of the spool. Therefore, you'll want to pull slowly here. Typically 50-80mm/s.
 
-# This test verifies the filament is free of extruder before the fast bowden movement to reduce possibility of grinding filament
-bowden_pre_unload_test: 1		# 1 to check for bowden movement before full pull (slower), 0 don't check (faster). Requires Encoder
+`gear_from_spool_accel` is the acceleration when pulling from the spool. This can be set pretty low because it takes time to overcome the rotational inertia of a full spool. Typically 80mm/s^2 or lower.
 
-# ADVANCED: If pre-unload test is enabled, this controls the detection of successful bowden pre-unload test and represents
-# the fraction of allowable mismatch between actual movement and that seen by encoder. Setting to 50% tolerance usually
-# works well. Increasing will make test more tolerent. Value of 100% essentially disables error detection
-#
-bowden_pre_unload_error_tolerance: 50
+`gear_short_move_speed` is the speed the gear stepper will move for "short" moves, which are like those when retracting out of the extruder. These are typically mid-range speeds. Something like 80mm/s is a good starting point.
+
+`gear_short_move_accel` acceleration for short gear moves. Typically, this doesn't have to yank on a heavy spool and is a buffered move, so it can be set higher. Generally in the range of 500mm/s^2.
+
+`gear_short_move_threshold` is the upper limit of a short move. Anything under this length is considered a short move. About 50-70mm is a good starting point.
+
+`gear_homing_speed` is the speed used for homing moves of the gear stepper. I.E. finding the extruder gears when using collision homing, or finding the extruder switch if available.
+
+The following are the Happy Hare controlled extruder moves. When gear to extruder sync is enabled, they will also affect the gear stepper.
+
+`extruder_load_speed`: is the loading move speed inside extruder from the homing position to the melt zone. Typically about 20mm/s.
+
+`extruder_unload_speed`: unload move speed inside the extruder.  The initial move from the melt zone is 50% of this speed. Generally about 15mm/s.
+
+`extruder_sync_load_speed` speed of synchronized extruder load moves. About 20mm/s.
+
+`extruder_sync_unload_speed` speed of synchronized extruder unload moves, also about 20mm/s.
+
+`extruder_homing_speed` speed of extruder only homing moves when the gear stepper isn't asked to help. One example is from the extruder gears to the toolhead sensor.
+
+#### Selector speeds and accelerations.
+Acceleration is defined by physical MMU limits set above and passed to selector stepper driver, so they're not set here.
+
+`selector_move_speed` is the selector speed when not homing or using touch. This is highly dependent on how smooth your selector moves. It can be as fast as you like if the MMU can operate at those speeds. However, the move is typically short for an MMU move, so slower speeds won't waste a lot of time and will increase reliability substantially. This is typically in the 200mm/s range.
+
+`selector_homing_speed` is the  initial selector homing move speed when not using touch sensing. This should be low enough to get reliable homing position. About 60mm/s is a good starting point.
+
+`selector_touch_speed` is the speed of all touch selector moves if stallguard is configured.
+
+Selector touch (stallguard) allows touch movement which can detect a blocked filament path and try to recover automatically. It is difficult to set up correctly.
+
+`selector_touch_enable` 1=enabled, 0=disabled
 
 
-# Extruder homing -----------------------------------------------------------------------------------------------------
-#
-# Happy Hare needs a reference "homing point" close to the extruder from which to accurately complete the loading of
-# the toolhead. This homing operation takes place after the fast bowden load and it is anticipated that that load
-# operation will leave the filament just shy of the homing point. If using a toolhead sensor this initial extruder
-# homing is unecessary (but can be forced) because the homing will occur inside the extruder for the optimum in accuracy.
-#
-# In addition to an entry sensor "mmu_extruder" it is possbile for Happy Hare to "feel" for the extruder gear entry
-# by colliding with it. Because this method is not completely deterministic you might find have to find the sweetspot
-# for your setup by adjusting the TMC current reduction. Also, touch (stallguard) sensing is possible to configure but
-# unfortunately doesn't work well with some external mcu's. Note that reduced current during collision detection can
-# also prevent unecessary filament griding
-#
-# Possible homing_endtop names:
-#   collision      - Detect the collision with the extruder gear by monitoring encoder movement (Requires encoder)
-#   mmu_gear_touch - Use touch detection when the gear stepper hits the extruder (Requires stallguard)
-#   extruder       - If you have a "filament entry" endstop configured (Requires 'extruder' endstop)
-#   none           - Don't attempt to home. Only possibiliy if lacking all sensor options (not recommended)
-# Note: The homing_endstop will be ignored if a toolhead sensor is available unless `extruder_force_homing: 1`
-#
-extruder_homing_max: 80			# Maximum distance to advance in order to attempt to home the extruder
-extruder_homing_endstop: extruder	# Filament homing method/endstop name (fallback if toolhead sensor available)
-extruder_homing_current: 40		# % gear_stepper current (10%-100%) to use when homing to extruder homing (100 to disable)
+#### Gate loading/unloading
+These settings control loading and unloading filament at the gate. The primary options are an end stop switch at the gate (TradRack) or an encoder (ERCF).  You can have a gate sensor for loading and parking and still use the encoder for other move verification.  
+The `encoder` method, due to the nature of its operation will overshoot a little. This is not a problem in practice because the overshoot will simply be compensated for in the subsequent fast bowden move.
+ 
+`gate_homing_endstop` is the gate end stop name. Possible names are:
+- `encoder` detects filament position using movement of the encoder. This forces the use of the encoder for filament parking.
+- `mmu_gate` detects filament using a gate end stop.
 
-# In the absence of a toolhead sensor Happy Hare will automatically default to extruder entrance detection regardless
-# of this setting, however if you have a toolhead sensor you can still force the additional (unecessary) step of
-# initially homing to extruder entrance then home to the toolhead sensor
-#
-extruder_force_homing: 0
+`gate_homing_max` is the maximum distance moved to home to the gate. 70mm is default.
+
+`gate_unload_buffer` reduces the fast unload by this distance so the filament doesn't overshoot when parking. 50mm is default.
+
+`gate_load_retries` is the number of times MMU will attempt to grab the filament on initial load (max 5).
+
+`gate_parking_distance` is the filament parking position in the gate, i.e.  the distance back from gate end stop or encoder.
+
+`gate_endstop_to_encoder`is the distance between gate end stop and encoder. Only active if both are fitted. This number is positive if the end stop is after the encoder.
 
 
-# Default toolhead loading and unloading ------------------------------------------------------------------------------
-#
-# It is possible to define highly customized loading and unloading sequences, however, unless you have a specialized
-# setup it is probably easier to opt for the built-in toolhead loading and unloading sequence which already offers a
-# high degree of customization. If you need even more control then edit the _MMU_LOAD_SEQUENCE and _MMU_UNLOAD_SEQUENCE
-# macros in mmu_sequence.cfg - but be careful!
-#
-# An MMU must have a known point at the end of the bowden from which it can precisely load the extruder. Generally this
-# will either be the extruder extrance (which is controlled with settings above) or by homing to toolhead sensor. If
-# you have toolhead sensor it is past the extruder gear and the driver needs to know the max distance (from end of
-# bowden move) to attempt homing
-#
+#### Bowden tube loading and unloading 
+In addition to different bowden loading speeds for buffer and non-buffered filament, detecting missed steps caused by "jerking" on a heavy spool is possible. If bowden correction is enabled the driver with "believe" the encoder reading and make correction moves bringing the filament within the `bowden_allowable_load_delta` of the end bowden position. This does require a reliable encoder and is not recommended for very high speed loading, >350mm/s.
+
+`bowden_apply_correction`: 1=enable, 0=disabled. Encoder required.
+
+`bowden_allowable_load_delta` How close the correction moves will attempt to get to target. Encoder required. 20mm is default.
+
+`bowden_pre_unload_test` This test verifies the filament is free of the extruder before fast bowden movement to reduce possibility of grinding filament. 1 to check for bowden movement before full pull (slower), 0 don't check (faster). Requires Encoder.
+
+`bowden_pre_unload_error_tolerance`ADVANCED: If pre-unload test is enabled, this controls the detection of a successful bowden pre-unload test and represents the fraction of allowable mismatch between actual movement and that seen by encoder. Setting to 50% tolerance usually works well. Increasing will make test more tolerant. Value of 100% essentially disables error detection.
+
+
+#### Extruder homing
+
+Happy Hare needs a reference "homing point" close to the extruder to accurately complete loading the toolhead. This homing operation takes place after the fast bowden load and should leave the filament just shy of the homing point. If using a toolhead sensor, initial extruder homing is unnecessary (but can be forced) because homing occurs inside the extruder for optimum accuracy.
+
+In addition to an entry sensor just before the extruder gears, it is possible for Happy Hare to "feel" for the extruder gear entry by colliding with it. Because this method is not completely deterministic, you might have to find the sweet spot for your setup by adjusting TMC current reduction. Also, touch (stallguard) sensing is possible to configure, but unfortunately doesn't work well with some external MCUs. Reduced current during collision detection can also prevent unnecessary filament griding.
+
+`extruder_homing_max`: is the maximum distance to move the filament after the  homing point reference to home the filament to the extruder sensor or gears.
+
+`extruder_homing_endstop` sets the extruder end stop in use. Possible names:
+- `collision` detects the collision with the extruder gear by monitoring encoder movement (Requires encoder).
+- `mmu_gear_touch` uses touch detection when the gear stepper hits the extruder (Requires stallguard).
+- `extruder` uses the "filament entry" end stop configured.
+- `none` doesn't attempt to home. Only possible if lacking all sensor options (not recommended).  
+
+Note: `extruder_homing_endstop` will be ignored if a toolhead sensor is available unless `extruder_force_homing: 1`
+
+`extruder_homing_current`percentage of gear stepper current (10%-100%) used when homing to extruder (100 to disable).
+
+`extruder_force_homing` In the absence of a toolhead sensor Happy Hare will automatically default to extruder entrance detection regardless of this setting, however if you have a toolhead sensor you can still force the additional (unnecessary) step of initially homing to extruder entrance then home to the toolhead sensor. 1=enable, 0=disable.
+
+
+#### Default toolhead loading and unloading
+It is possible to define highly customized loading and unloading sequences, however, unless you have a specialized setup it is probably easier to opt for the built-in toolhead loading and unloading sequence which already offers a high degree of customization. If you need even more control then edit the _MMU_LOAD_SEQUENCE and _MMU_UNLOAD_SEQUENCE macros in mmu_sequence.cfg - but be careful!
+
+An MMU must have a known point at the end of the bowden from which it can precisely load the extruder. Generally this will either be the extruder extrance (which is controlled with settings above) or by homing to toolhead sensor. If you have toolhead sensor it is past the extruder gear and the driver needs to know the max distance (from end of bowden move) to attempt homing
+
 toolhead_homing_max: 40			# Maximum distance to advance in order to attempt to home to defined homing endstop
 
 # IMPORTANT: These next three settings are based on the physical dimensions of your toolhead
