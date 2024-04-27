@@ -148,7 +148,7 @@ Selector touch (stallguard) allows touch movement which can detect a blocked fil
 `selector_touch_enable` 1=enabled, 0=disabled
 
 
-#### Gate loading/unloading
+### Gate loading/unloading
 These settings control loading and unloading filament at the gate. The primary options are an end stop switch at the gate (TradRack) or an encoder (ERCF).  You can have a gate sensor for loading and parking and still use the encoder for other move verification.  
 The `encoder` method, due to the nature of its operation will overshoot a little. This is not a problem in practice because the overshoot will simply be compensated for in the subsequent fast bowden move.
  
@@ -167,7 +167,7 @@ The `encoder` method, due to the nature of its operation will overshoot a little
 `gate_endstop_to_encoder`is the distance between gate end stop and encoder. Only active if both are fitted. This number is positive if the end stop is after the encoder.
 
 
-#### Bowden tube loading and unloading 
+### Bowden tube loading and unloading 
 In addition to different bowden loading speeds for buffer and non-buffered filament, detecting missed steps caused by "jerking" on a heavy spool is possible. If bowden correction is enabled the driver with "believe" the encoder reading and make correction moves bringing the filament within the `bowden_allowable_load_delta` of the end bowden position. This does require a reliable encoder and is not recommended for very high speed loading, >350mm/s.
 
 `bowden_apply_correction`: 1=enable, 0=disabled. Encoder required.
@@ -180,7 +180,6 @@ In addition to different bowden loading speeds for buffer and non-buffered filam
 
 
 #### Extruder homing
-
 Happy Hare needs a reference "homing point" close to the extruder to accurately complete loading the toolhead. This homing operation takes place after the fast bowden load and should leave the filament just shy of the homing point. If using a toolhead sensor, initial extruder homing is unnecessary (but can be forced) because homing occurs inside the extruder for optimum accuracy.
 
 In addition to an entry sensor just before the extruder gears, it is possible for Happy Hare to "feel" for the extruder gear entry by colliding with it. Because this method is not completely deterministic, you might have to find the sweet spot for your setup by adjusting TMC current reduction. Also, touch (stallguard) sensing is possible to configure, but unfortunately doesn't work well with some external MCUs. Reduced current during collision detection can also prevent unnecessary filament griding.
@@ -236,7 +235,7 @@ Measure by inserting the filament until the entry sensor triggers. Make your fir
 `toolhead_move_error_tolerance` ADVANCED: Controls the detection of successful extruder load and unload movement. Also represents the fraction of allowable mismatch between actual extruder movement and that seen by encoder. Setting to 100% tolerance effectively turns off checking. Some designs of extruder have a short move distance that may not be picked up by encoder and cause false errors. This allows masking of those errors. However, the error often indicates that your extruder load speed is too high, or the friction is too high on the filament.  In that case masking the error is not a good idea. Try reducing friction and lowering speed first!
 
 
-#### Tip forming
+### Tip forming
  Tip forming responsibity is typically split between slicer (in-print) and standalone macro (not in-print). While there is an option to choose for every tool change, setting `force_form_tip_standalone: 1` will always do the standalone sequence.  Frankly it is usually recommended to disable tip forming in your slicer (except potentially the initial ramming) and to do it exclusively in Happy Hare so tuning only has to be done in one place.
  When Happy Hare is asked to form a tip it will run the referenced macro. Two are reference examples are provided:
 - `_MMU_FORM_TIP` default tip forming similar to popular slicers like Superslicer and Prusaslicer
