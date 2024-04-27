@@ -1,4 +1,3 @@
-
 ## mmu_parameters.cfg
 This file contains the Happy Hare main configuration parameters for the Klipper module. Here is where we'll setup and adjust the hardware configuration of your particular MMU, the various parameters that control the hardware and lots of other neat stuff. Let's dig in.
 
@@ -208,53 +207,45 @@ An MMU must have a known point at the end of the bowden from which it can precis
 
 toolhead_homing_max: 40			# Maximum distance to advance in order to attempt to home to defined homing endstop
 
-# IMPORTANT: These next three settings are based on the physical dimensions of your toolhead
-# Once a homing position is determined, Happy Hare needs to know the final move distance to the nozzle. There is only
-# one correct value for your setup - use 'toolhead_ooze_reduction' to control excessive oozing on load. See doc for
-# table of proposed values for common configurations. E.g Revo Voron with CW2 extruder values are 72 & 62 respectively
-#
-toolhead_extruder_to_nozzle: 99.18		# Distance from extruder gears (entrance) to nozzle
-toolhead_sensor_to_nozzle: 79.58		# Distance from toolhead sensor to nozzle (ignored if not fitted)
-toolhead_entry_to_extruder: 13.29		# Distance from extruder "entry" sensor to extruder gears (ignored if not fitted)
+*IMPORTANT*: These next three settings are based on the physical dimensions of your toolhead. Once a homing position is determined, Happy Hare needs to know the final move distance to the nozzle. This is accomplished by the following variables and the extruder and toolhead switches, if present. There is **ONLY ONE** correct value for **YOUR SETUP**. If you have issues with oozing, use `toolhead_ooze_reduction` to control excessive oozing on load. Don't tweak the measurements in the following variables. They are directly tied to the physical distances in your toolhead. See [Happy Hare's 'configuration.md'](https://github.com/moggieuk/Happy-Hare/blob/main/doc/configuration.md#---toolhead-loading--unloading) for a table of proposed values for common configurations. If you end up using something that isn't in the table, please create a pull request with your working numbers so others may benefit from your knowledge.
 
-# TUNING: The is a tuning setting that should start at 0. It represents how much to reduce the extruder loading to prevent
-# excessive ooze. It is important to tune this parameter and not the dimensions above which are shared by unload logic.
-# If you experience blobs on your purge tower, increase this value. If you experience gaps, decrease this value. If gaps
-# and already at 0 then perhaps the 'toolhead_extruder_to_nozzle' setting is incorrect
-#
-toolhead_ooze_reduction: 0		# Reduction in extruder loading length to fine tune ooze (default: 0mm)
+These are usually measured in CAD, which is the easiest route. The internal nozzle tip is the best place to measure from, based on several users' experience. The internal nozzle tip is the bottom of the internal "cone" just before the final nozzle opening. Other measurement places are intuitive.
 
-# Distance added to the extruder unload movement to ensure filament is free of extruder. This adds some degree of tolerance
-# to slightly incorrect configuration or extruder slippage. However don't use as an excuse for incorrect toolhead settings
-#
-toolhead_unload_safety_margin: 10	# Extra movement saftey margin (default: 10mm)
+However, they can be measured directly. To measure directly, use a piece of filament about three times the length of your toolhead filament path. Do this with a new, unused nozzle (Sorry Revo owners, I know that's $40) with the nozzle cold. Each variable will have a description of how to obtain the measurement.
 
-# ADVANCED: Controls the detection of successful extruder load/unload movement and represents the fraction of allowable
-# mismatch between actual movement and that seen by encoder. Setting to 100% tolerance effectively turns off checking.
-# Some designs of extruder have a short move distance that may not be picked up by encoder and cause false errors. This
-# allows masking of those errors. However the error often indicates that your extruder load speed is too high or the
-# friction is too high on the filament and in that case masking the error is not a good idea. Try reducing friction
-# and lowering speed first!
-#
-toolhead_move_error_tolerance: 60
+Measure by running the filament piece into the extruder gears and just start the filament into the gears. The goal is to get the filament centered in the gears. Make a sharpie mark at the top of your toolhead (the ECAS fitting, or wherever is convenient and reproducible). Then, push the filament until it bottoms out in the nozzle. Make another sharpie mark. Pull the filament out and measure the distance between the two. This is your `toolhead_extruder_to_nozzle` distance.
+
+`toolhead_extruder_to_nozzle`:  Measured distance from extruder gears (entrance) to nozzle.  
+Measure by running the filament piece into the extruder gears and just start the filament into the gears. The goal is to get the filament centered in the gears. Make a sharpie mark at the top of your toolhead (the ECAS fitting, or wherever is convenient and reproducible). Then, push the filament until it bottoms out in the nozzle. Make another sharpie mark. Pull the filament out and measure the distance between the two. This is your `toolhead_extruder_to_nozzle` distance.
+
+`toolhead_sensor_to_nozzle` Measured distance from toolhead sensor (below the extruder gears) to nozzle. Ignored if not fitted.
+Measure by inserting the filament until the switch triggers. The easiest way to monitor the switch is through Happy Hare's version of KlipperScreen. The "extrude" menu has the switch status for extruder and toolhead sensors on that screen. When the switch just trips, make the first mark. Push the filament through until it bottoms out in the nozzle. Make your second mark. Measure the distance between marks. This is your `toolhead_sensor_to_nozzle` distance.
+
+`toolhead_entry_to_extruder` Measured distance from extruder "entry" sensor to extruder gears. Ignored if not fitted.  
+Measure by inserting the filament until the entry sensor triggers. Make your first mark. Then push the filament in until it touches the extruder gears. Make your second mark. Measure this distance and add about a millimeter to account for the filament not being exactly centered on the gears. This distance is your `toolhead_entry_to_extruder` distance.
+
+##### Toolhead loading and unloading tuning
+`toolhead_ooze_reduction` is a tuning setting that should start at 0. It represents how much Happy Hare reduces the extruder loading distance to prevent excessive ooze. It is important to tune this parameter and **NOT** the dimensions above which are shared by unloading logic. If you experience blobs on your purge tower, increase this value a millimeter or so at a time. If you experience gaps, decrease this value a millimeter or so at a time. If you're already at 0 and still get gaps, then perhaps `toolhead_extruder_to_nozzle` is a bit short. Ideally, you want Happy Hare to load the extruder just to the point filament will not ooze for a few seconds. During a print, the tool will move to the purge location in a couple seconds. So, the toolhead needs to not ooze for that time. However, if you do a stand alone tool load and wait a minute or so and get oozing after 30 seconds, that's probably OK.
+
+`toolhead_ooze_reduction` Reduction in extruder loading length to fine tune ooze. (default: 0mm)
+
+`toolhead_unload_safety_margin` Distance added to the extruder unload movement to ensure filament is free of extruder. This adds some degree of tolerance to slightly incorrect configuration or extruder slippage. However, don't use as an excuse for incorrect toolhead settings.
 
 
-# Tip forming ---------------------------------------------------------------------------------------------------------
-#
-# Tip forming responsibity is typically split between slicer (in-print) and standalone macro (not in-print). Whilst
-# there is an option to choose for every toolchange, setting 'force_form_tip_standalone: 1' will always do the
-# standalone sequence.  Frankly it is usually recommended to disable tip forming in your slicer (except potentially
-# the initial ramming) and to do it exclusively in Happy Hare so tuning only has to be done in one place.
-#
-# When Happy Hare is asked to form a tip it will run the referenced macro. Two are reference examples are provided:
-#   _MMU_FORM_TIP .. default tip forming similar to popular slicers like Superslicer and Prusaslicer
-#   _MMU_CUT_TIP  .. for Filametrix (ERCFv2) style toolhead filament cutting system
-#
-# Often it is useful to increase the current for the rapid movement to ensure high torque and no skipped steps
-#
-# If opting for slicer tip forming you must configure where the slicer leaves the filament in the extruder since
-# there is no way to determine this. This can be ignored if all tip forming is performed by Happy Hare
-#
+
+`toolhead_move_error_tolerance` ADVANCED: Controls the detection of successful extruder load and unload movement. Also represents the fraction of allowable mismatch between actual extruder movement and that seen by encoder. Setting to 100% tolerance effectively turns off checking. Some designs of extruder have a short move distance that may not be picked up by encoder and cause false errors. This allows masking of those errors. However, the error often indicates that your extruder load speed is too high, or the friction is too high on the filament.  In that case masking the error is not a good idea. Try reducing friction and lowering speed first!
+
+
+#### Tip forming
+ Tip forming responsibity is typically split between slicer (in-print) and standalone macro (not in-print). While there is an option to choose for every tool change, setting `force_form_tip_standalone: 1` will always do the standalone sequence.  Frankly it is usually recommended to disable tip forming in your slicer (except potentially the initial ramming) and to do it exclusively in Happy Hare so tuning only has to be done in one place.
+ When Happy Hare is asked to form a tip it will run the referenced macro. Two are reference examples are provided:
+- `_MMU_FORM_TIP` default tip forming similar to popular slicers like Superslicer and Prusaslicer
+- `_MMU_CUT_TIP` for Filametrix (ERCFv2) style toolhead filament cutting system
+
+Often it is useful to increase the current for the rapid movement to ensure high torque and no skipped steps
+
+If opting for slicer tip forming you must configure where the slicer leaves the filament in the extruder since there is no way to determine this. This can be ignored if all tip forming is performed by Happy Hare
+
 force_form_tip_standalone: 1		 # 0 = Default smart behavior, 1 = Always do standalone tip forming (TURN SLICER OFF!)
 form_tip_macro: _MMU_CUT_TIP            # Name of macro to call to perform the tip forming (or cutting) operation
 extruder_form_tip_current: 100		 # % of extruder current (100%-150%) to use when forming tip (100 to disable)
