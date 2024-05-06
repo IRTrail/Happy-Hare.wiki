@@ -12,6 +12,8 @@ Github user Dendrowen (our beloved Blobifier dev) also provided these steps ([fr
 - Increase Pi voltage to 5.1V
 - Replace SD card  
 
+Another issue that seems to crop up is the temperature of the rpi. If it gets too hot, it will automatically throttle performance, so consider adding a fan hat to keep it frosty.
+
 ## Slicer Errors
 ### <p align="left"><img src="https://lessonpix.com/drawings/22744/90x85/Carrot.png" alt="" width="23" height="21" />Purge Volume Error
 `Incorrect number of values for PURGE_VOLUMES. Expect 1, 8, 16, or 64, got XXX`
