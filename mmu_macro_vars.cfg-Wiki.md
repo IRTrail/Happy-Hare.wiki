@@ -28,7 +28,7 @@ This section controls the behavior of the start up and finalization of a print t
 `variable_dump_stats` Tells Happy hare to display a popup on KlipperScreen and output in the console of the stats at the end of the print. It will look something like this:
 <p align=center><img src=https://github.com/IRTrail/Happy-Hare/assets/53546870/d67cca72-0755-4ed0-8466-9df2c0cd442c /></p>
 
-That last part, `Record: 21` is good for bragging rights on Discord. Beware though, at the time of this writing, people are saying 1100+ swaps without issue! Amazing!
+That last part, `Record: 56` is good for bragging rights on Discord. Beware though, at the time of this writing, people are saying 1100+ swaps without issue! Amazing!
 
 For more detailed info [see this document.](https://github.com/moggieuk/Happy-Hare/blob/main/doc/stats.md)
 Usually `True`.
