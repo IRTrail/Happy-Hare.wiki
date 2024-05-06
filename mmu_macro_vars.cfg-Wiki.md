@@ -244,19 +244,19 @@ RapidoHF: 22
 ## _MMU_CLIENT_VARS
 These are variables used in general print and MMU moves.  
 
-`variable_retract`is the distance Happy Hare retracts when it (or you) initiates a pause.  
+`variable_retract` is the distance Happy Hare retracts when it (or you) initiates a pause.  
 
-`variable_retract_speed`the speed of the above retraction movement.  
+`variable_retract_speed` the speed of the above retraction movement.  
 
 `variable_unretract` the distance Happy Hare will unretract after resuming.  
 
 `variable_unretract_speed` is the speed Happy Hare will unretract.  
 
-`variable_user_pause_extension` is any command or code you want executed after a base pause.  
+`variable_user_pause_extension` is any command or code you want executed after a base pause. For instance, you may want to change the status of the printer LEDs through the Klipper Led Effect add on, in which case you'd have something like `variable_user_pause_extension: status_pause`  
 
-`variable_user_resume_extension` any command or code you want executed before a base resume.  
+`variable_user_resume_extension` any command or code you want executed before a base resume. Following the above, you could set the leds to the printing status, `variable_user_resume_extension: status_printing` 
 
-`variable_user_cancel_extension` any command or code you want executed before a base cancel.
+`variable_user_cancel_extension` any command or code you want executed before a base cancel. This could be useful if you want something to happen after canceling a print.
 
 The following are alias macros for tool change (filament swap) commands:  
 
