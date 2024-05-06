@@ -125,7 +125,8 @@ The following are similar to `_MMU_STATE_VARS` and allow user customization base
 
 `variable_user_pre_load_extension` runs a command or macro after Happy Hare executes pre-load logic.
 
-`variable_user_post_load_extension` runs a command or macro after Happy Hare executes post-load logic.
+`variable_user_post_load_extension` runs a command or macro after Happy Hare executes post-load logic. This would be a good place to add a nozzle brushing macro, but, just be sure the tool head doesn't crash into the print when running.  
+I.e. `variable_user_post_load_extension: CLEAN_NOZZLE`
 
 ---
 ## _MMU_CUT_TIP_VARS
