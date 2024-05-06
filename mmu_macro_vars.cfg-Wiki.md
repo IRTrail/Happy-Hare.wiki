@@ -25,27 +25,8 @@ This section controls the behavior of the start up and finalization of a print t
 
 `variable_reset_ttg` tells Happy Hare whether to reset the tool to gate map at the end of the print. Typically, the tool to gate map is not changed unless you switch filament colors or change the endless spool settings. Leaving this one `False` will save you from having to redo the tool to gate map on every print.  See [MMU_GATE_MAP](variable_user_pre_initialize_extension) for explaination on how to map the gates. Usually `False`.
 
-`variable_dump_stats`  Tells Happy hare to display a popup on KlipperScreen and output in the console of the stats at the end of the print. It will look something like this:
-```
-MMU Statistics:  
-+-----------+-----------------------+-----------------------+----------+  
-| 586(1) | unloading | loading | complete |  
-| swaps | pre | - | post | pre | - | post | swap |  
-+-----------+------+---------+------+------+---------+------+----------+  
-| total | 24.2 | 3:19:37 | 0.03 | 10.6 | 2:20:23 | 12.2 | 42:26 |  
-| └ avg | 0.04 | 20.4 | 0.00 | 0.02 | 14.4 | 0.02 | 4.34 |  
-| this job | 0.00 | 23.8 | 0.00 | 0.12 | 11.2 | 0.13 | 13.2 |  
-| └ avg | 0.00 | 23.8 | 0.00 | 0.12 | 11.2 | 0.13 | 13.2 |  
-| last | 0.00 | 23.8 | 0.00 | - | - | - | - |  
-+-----------+------+---------+------+------+---------+------+----------+  
-  
-15:13:10 spent paused over 30 pauses (All time)  
-0.00 spent paused over 0 pauses (This job)  
-Number of swaps since last incident: 11 (Record: 21)  
-  
-Gate Statistics:  
-#0: 99.0%, #1: 93.2%, #2: 100%, #3: 100%, #4: 99.8%, #5: 99.4%, #6: 100%, #7: 98.0%
-```
+`variable_dump_stats` Tells Happy hare to display a popup on KlipperScreen and output in the console of the stats at the end of the print. It will look something like this:
+<p align=center><img src=https://github.com/IRTrail/Happy-Hare/assets/53546870/d67cca72-0755-4ed0-8466-9df2c0cd442c /></p>
 
 That last part, `Record: 21` is good for bragging rights on Discord. Beware though, at the time of this writing, people are saying 1100+ swaps without issue! Amazing!
 
