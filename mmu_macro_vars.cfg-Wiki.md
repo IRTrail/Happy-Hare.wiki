@@ -58,7 +58,7 @@ This section allows you to extend the functionality of Happy Hare with custom co
 
 `variable_user_action_changed_extension` runs a command or macro after Happy Hare executes an action.
 
-`variable_user_print_state_changed_extension ` runs a command or macro after Happy Hare canges the MMU state.
+`variable_user_print_state_changed_extension ` runs a command or macro after Happy Hare changes the MMU state.
 
 `variable_user_gate_map_changed_extension` runs a command or macro after the gate status is changed.
 
