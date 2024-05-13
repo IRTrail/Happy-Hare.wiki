@@ -1,11 +1,11 @@
-1. Introduction
- 1.1 Documentation
-  1.1.1 How-To-Get-Help
-  1.1.2 Organization
-  1.1.3 Common-Terms
- 1.2 Conceptual-MMU
-  1.2.1 Sensors-Explained
-  1.2.2 Encoder
+1. Introduction  
+ 1.1 Documentation  
+  1.1.1 How-To-Get-Help  
+  1.1.2 Organization  
+  1.1.3 Common-Terms  
+ 1.2 Conceptual-MMU  
+  1.2.1 Sensors-Explained  
+  1.2.2 Encoder  
 02-Installation
  - Installing-Happy-Hare
  - Creating-Base-Klipper-Config
