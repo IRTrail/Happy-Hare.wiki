@@ -1,11 +1,11 @@
 
 1. [Introduction](https://github.com/IRTrail/Happy-Hare/wiki)  
 	1. Documentation  
-		2. [How to Get Help](https://github.com/IRTrail/Happy-Hare/wiki#---how-to-get-help)  
-		3. [Organization](https://github.com/IRTrail/Happy-Hare/wiki#---organization)  
-		4. [Common Terms](https://github.com/IRTrail/Happy-Hare/wiki#---commonly-used-terms-abbreviations-and-their-meanings)
-		5. [General Operation](https://github.com/IRTrail/Happy-Hare/wiki#---happy-hare-general-operation)
-			6. [Conceptual MMU](https://github.com/IRTrail/Happy-Hare/wiki/Conceptional-MMU-Designs-and-how-Happy-Hare-manages-them)  
+		1. [How to Get Help](https://github.com/IRTrail/Happy-Hare/wiki#---how-to-get-help)  
+		2. [Organization](https://github.com/IRTrail/Happy-Hare/wiki#---organization)  
+		3. [Common Terms](https://github.com/IRTrail/Happy-Hare/wiki#---commonly-used-terms-abbreviations-and-their-meanings)
+		4. [General Operation](https://github.com/IRTrail/Happy-Hare/wiki#---happy-hare-general-operation)
+			1. [Conceptual MMU](https://github.com/IRTrail/Happy-Hare/wiki/Conceptional-MMU-Designs-and-how-Happy-Hare-manages-them)  
 				1. [Sensors Explained](https://github.com/IRTrail/Happy-Hare/wiki/Conceptional-MMU-Designs-and-how-Happy-Hare-manages-them#sensors-explained)  
 					1. Encoder
 					2. Extruder (Entry) Sensor
