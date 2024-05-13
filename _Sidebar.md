@@ -1,22 +1,28 @@
-1. [Introduction](https://github.com/IRTrail/Happy-Hare/wiki)  
-    1. Documentation  
-        1. [How to Get Help](https://github.com/IRTrail/Happy-Hare/wiki#---how-to-get-help)  
-        2. [Organization](https://github.com/IRTrail/Happy-Hare/wiki#---organization)  
-        3. Common-Terms  
-    2. Conceptual-MMU  
-        1. Sensors-Explained  
-        2. Encoder
 
-2. Installation
-    1. Installing-Happy-Hare
-    2. Creating-Base-Klipper-Config
-        3. Config-Overview
-    3. Optional-Pause-Resume-Cancel-Macros
-    4. Special-Vendor-Notes
-        1. ERCF v1.1
-        2. ERCF v2.0
-        3. Tradrack
-        4. Other
+ 1. [Introduction](https://github.com/IRTrail/Happy-Hare/wiki)  
+	1. Documentation  
+		2. [How to Get Help](https://github.com/IRTrail/Happy-Hare/wiki#---how-to-get-help)  
+		3. [Organization](https://github.com/IRTrail/Happy-Hare/wiki#---organization)  
+		4. [Common Terms](https://github.com/IRTrail/Happy-Hare/wiki#---commonly-used-terms-abbreviations-and-their-meanings)
+		5. [General Operation](https://github.com/IRTrail/Happy-Hare/wiki#---happy-hare-general-operation)
+			6. [Conceptual MMU](https://github.com/IRTrail/Happy-Hare/wiki/Conceptional-MMU-Designs-and-how-Happy-Hare-manages-them)  
+				1. [Sensors Explained](https://github.com/IRTrail/Happy-Hare/wiki/Conceptional-MMU-Designs-and-how-Happy-Hare-manages-them#sensors-explained)  
+					1. Encoder
+					2. Extruder (Entry) Sensor
+					3. Pre-gate Sensor  
+
+2. [Software Installation](https://github.com/IRTrail/Happy-Hare/wiki/Software-Installation-Wiki)
+	1. [Installing Happy Hare](https://github.com/IRTrail/Happy-Hare/wiki/Software-Installation-Wiki#software-installation-steps)
+		1. [Cloning into Happy Hare](https://github.com/IRTrail/Happy-Hare/wiki/Software-Installation-Wiki#cloning-into-happy-hare)
+		2. [Running the Installation Script](https://github.com/IRTrail/Happy-Hare/wiki/Software-Installation-Wiki#running-the-installation-script)
+	2. [Creating a Basic Klipper Config](https://github.com/IRTrail/Happy-Hare/wiki#configuration-files-setup)  
+			1. Config Overview
+		4. Optional Pause, Resume, and Cancel Macros
+		5. Special Vendor Notes
+				1. ERCF v1.1
+				2. ERCF v2.0
+				3. Tradrack
+				4. Other
 03-Essential-Configuration
   + Etc..
   + Toolhead-Loading-and-Unloading-Distances
