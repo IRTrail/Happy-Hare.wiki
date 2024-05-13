@@ -1,5 +1,5 @@
 
- 1. [Introduction](https://github.com/IRTrail/Happy-Hare/wiki)  
+1. [Introduction](https://github.com/IRTrail/Happy-Hare/wiki)  
 	1. Documentation  
 		2. [How to Get Help](https://github.com/IRTrail/Happy-Hare/wiki#---how-to-get-help)  
 		3. [Organization](https://github.com/IRTrail/Happy-Hare/wiki#---organization)  
@@ -10,7 +10,6 @@
 					1. Encoder
 					2. Extruder (Entry) Sensor
 					3. Pre-gate Sensor  
-
 2. [Software Installation](https://github.com/IRTrail/Happy-Hare/wiki/Software-Installation-Wiki)
 	1. [Installing Happy Hare](https://github.com/IRTrail/Happy-Hare/wiki/Software-Installation-Wiki#software-installation-steps)
 		1. [Cloning into Happy Hare](https://github.com/IRTrail/Happy-Hare/wiki/Software-Installation-Wiki#cloning-into-happy-hare)
