@@ -1,11 +1,11 @@
 1. Introduction  
-  - Documentation  
-    - How-To-Get-Help  
-    - Organization  
-    - Common-Terms  
-  - Conceptual-MMU  
-    - Sensors-Explained  
-    - Encoder
+   1.1 Documentation  
+       1.1.1 How-To-Get-Help  
+       1.1.2 Organization  
+       1.1.3 Common-Terms  
+   1.2 Conceptual-MMU  
+       1.2.1 Sensors-Explained  
+       1.2.3 Encoder
 
 2. Installation
  - Installing-Happy-Hare
