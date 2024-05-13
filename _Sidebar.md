@@ -1,6 +1,6 @@
 1. [Introduction](https://github.com/IRTrail/Happy-Hare/wiki)  
     1. Documentation  
-        1. How-To-Get-Help  
+        1. [How to Get Help](https://github.com/IRTrail/Happy-Hare/wiki#---how-to-get-help)  
         2. Organization  
         3. Common-Terms  
     2. Conceptual-MMU  
