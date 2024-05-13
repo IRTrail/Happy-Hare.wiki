@@ -1,11 +1,11 @@
-# 01-Introduction
- ## - Documentation
-  ### + How-To-Get-Help
-  ### + Organization
-  ### + Common-Terms
- ## - Conceptual-MMU
-  ### + Sensors-Explained
-  ### + Encoder
+01-Introduction
+ - Documentation
+  + How-To-Get-Help
+  + Organization
+  + Common-Terms
+ - Conceptual-MMU
+  + Sensors-Explained
+  + Encoder
 02-Installation
  - Installing-Happy-Hare
  - Creating-Base-Klipper-Config
