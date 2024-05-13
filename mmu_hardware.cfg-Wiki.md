@@ -1,27 +1,30 @@
-### mmu_hardware.cfg
+# mmu_hardware.cfg
+
 This is where all the user adjustable hardware based parameters are stored. Things that relate to the actual physical parts of the MMU unit.  
 
 ---
-#### Gear Stepper Setup
-The first item you'll see in `mmu_hardware.cfg` is the gear stepper configuration section. The gear stepper is the motor that drives the filament through the MMU. There are various mechanisms which accomplish this based on the MMU type. However, they all have a motor that provides the force to move the filament. This section is where you set that up. It's very similar to the rest of Klipper motor and driver setup. [Klipper's documentaton](https://www.klipper3d.org/TMC_Drivers.html) has a pretty good explanation of how the driver settings work. 
+
+## Gear Stepper Setup
+
+The first item you'll see in `mmu_hardware.cfg` is the gear stepper configuration section. The gear stepper is the motor that drives the filament through the MMU. There are various mechanisms which accomplish this based on the MMU type. However, they all have a motor that provides the force to move the filament. This section is where you set that up. It's very similar to the rest of Klipper motor and driver setup. [Klipper's documentaton](https://www.klipper3d.org/TMC_Drivers.html) has a pretty good explanation of how the driver settings work.
 The defaults are fairly good for most setups. We'll go ahead and walk through the settings anyway:  
 
 `uart_pin` is the communication pin for the stepper motor. This uses the alias setup in `mmu.cfg`. You can change this to the actual pin call out if the default doesn't work for some reason or you're seting up a custom MMU and don't use the aliases. __It's important to understand that, when using aliases, the pin modifiers `!`, `^`, etc., are used in the config file, not in `mmu.cfg`.__  
 
  `run_current` is important to set correctly. This is the maximum amount of current the driver will provide to the motor. More current means more power. However, it also means more heat. Heat destroys stepper motors in a hurry. Check the specs on your particular motor and use that as a starting place. You can adjust it based on how much heat the motor is generating. If you can't hold your finger on it more than about two seconds, it's too hot. Move the current down. If your stepper consistently makes a whistling sound without moving the filament, consider adjusting the current up 10% or so. Keep in mind, speeds and accelerations have a lot to do with how much force is required to move the filament, so adjust the current up as a last resort, after you've adjusted speed and accelerations. Only adjust it up carefully and monitor your motor temp carefully. Burning out a stepper is a bad day all together.  
- 
+
  `hold_current` is the current the stepper driver provides to the stepper motor to hold position. Typically, Klipper suggests not to specify a hold current. However, when using the stallguard to home the filament to the extruder gears, you'll want to adjust the hold current. This is more art than science. If your filament homes before the extruder gears, it's probably a bit low. If it jams into the extruder gears and grinds the MMU gears, then it's too high. Of course, using a toolhead entry sensor alleviates this adjustment all together.  
- 
+
  `interpolate` is a feature of the stepper driver which tries to reduce noise by interpolating between full and no current as the motor rotates. It reduces accuracy (which isn't really a big thing on the gear motor) and also reduces torque slightly. Most of the noise from the gear motor is due to the drive gears in the filament path anyway, so leaving this set to false is a good idea.  
- 
+
  `sense_resistor` is set to match your stepper driver's specs.  
- 
+
  `stealthchop_threshold` is the speed, under which, the driver turns on stealthchop. Stealthchop reduces noise, accuracy, and torque. Since driving the filament through a long path from the spool, through the MMU, and on to the extruder takes a lot of power, you'll be best served to set this to zero and force spreadcycle operation all the time.  
- 
+
  `step_pin` is an alias from `mmu.cfg`.
  `dir_pin`is an alias from `mmu.cfg`.
  `enable_pin` is an alias from `mmu.cfg`.  
- 
+
  `rotation_distance` is explained in [Klipper documentation](https://www.klipper3d.org/Rotation_Distance.html). This should be set to a reasonable value for initial setup. It will be tuned later on in hardware configuration. Happy Hare uses the encoder to figure it out for you, and does so for each gate as well. So, just set this to a something close or use the defaults.  
 
 `gear_ratio` is the ratio from the gear motor shaft to the drive gear. This should be set to match your hardware. In  the basic ERCF V2 setup, there is an80 tooth driven gear  and an 20 tooth driving gear, so the ratio is `80:20`. Pretty simple to just put the number of teeth in for your gear ratio. If you don't know this, consult your MMU's docs for the numbers.  
@@ -32,8 +35,10 @@ The defaults are fairly good for most setups. We'll go ahead and walk through th
 
 That's all for the gear stepper. If you've setup any stepper motors in Klipper, it's probably a breeze for you. Now, lets move on to:  
 
----  
-#### Selector Stepper Setup
+---;  
+
+## Selector Stepper Setup
+
 The next section deals with setting up the selector motor. This is very similar to the gear motor setup, so I will only hit the points which differ:  
 
 `stealthchop_threshold` will need tuning if you use touch homing on the selector. Some drivers require stealthchop for the sensorless homing routine to work. So, set this to a number which works. The selector doesn't have a lot of resistance (if you built the MMU correctly) and stealthchop is OK here. That being said, if your selector moves at 1500mm/s (or rpm) consider using spreadcycle here at high speeds. Generally, the default works but tune as you see fit.  
@@ -49,7 +54,9 @@ The next section deals with setting up the selector motor. This is very similar 
 That's all for the selector setup. Let's move on to the servo:  
 
 ---
-#### Servo setup  
+
+## Servo setup  
+
 There are two supported servos, the TowerPro MG90S and the Savox SH-0255MG. If you select one or the other during `./install.sh -i` the defaults will be set up well for you. If you have a custom servo selection, you'll want to consult the documentation for that servo.  
 
 `pin` is an alias for the PWM pin used to drive the servo.  
@@ -60,13 +67,15 @@ There are two supported servos, the TowerPro MG90S and the Savox SH-0255MG. If y
 
 `maximum_pulse_width` similar to above, just on the other end.  
 
-***Note: if your servo moves the wrong direction, this is NOT the place to change things. That can be handled in `mmu_parameters.cfg`***  
+*__Note: if your servo moves the wrong direction, this is NOT the place to change things. That can be handled in `mmu_parameters.cfg`__*  
 
 If you have a gantry servo for the filament cutter, you can uncomment the section for that and configure your servo settings similar to above.  
 That's about it for servo hardware config, so let's get to the encoder.  
 
 ---
-#### Encoder Setup
+
+## Encoder Setup
+
 If your MMU has an encoder, this is where you set it up. The encoder is used to keep track of the filament position. It can detect filament clogs and runouts, and is used to synch the gear motor, as well as in calibrating gate rotation distance. If you chose the encoder during `./install.sh -i` the defaults should all be in place for your encoder.
 
 `encoder_pin` is an alias for the data pin used to read the encoder.  
@@ -82,7 +91,9 @@ If your MMU has an encoder, this is where you set it up. The encoder is used to 
 That's it for the encoder. The defaults are usually pretty good for this section. You should only need to adjust things if you have a custom MMU. Let's talk about sensors next:  
 
 ---
-#### Filament Sensor Setup
+
+## Filament Sensor Setup
+
 Happy Hare can utilize a plethora of sensors to determine where the filament is in the filament path.  
 
 `pre_gate_switch_pin_#` pre gate switch aliases. Pre-gate swtiches are used to determine if filament is available at a gate. They also help with auto loading the filament into the gate. If the MMU selector is homed, tripping the gate switch by inserting filament will pull the filament into parking position and mark that gate as available in Happy Hare.
@@ -99,8 +110,10 @@ Happy Hare can utilize a plethora of sensors to determine where the filament is 
 That's all for sensors. LED setup is next.  
 
 ---
-#### LED or Neopixel Setup
-This section allows you to configure neopixel chains in the MMU.   
+
+## LED or Neopixel Setup
+
+This section allows you to configure neopixel chains in the MMU.
 
 `pin` is the alias for the neopixel drive pin.
 
@@ -125,5 +138,5 @@ Here is the main document for LED setup. There are lots of pictures and detailed
 
 That pretty much sums up `mmu_hardware.cfg`.
 <p align="center">
-	<img src="https://c.tenor.com/dJD2iLU0qGEAAAAC/high-five-top-gun.gif" alt="" width="244" height="146" />
+ <img src="https://c.tenor.com/dJD2iLU0qGEAAAAC/high-five-top-gun.gif" alt="" width="244" height="146" />
 </p>
