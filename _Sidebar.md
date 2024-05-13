@@ -8,15 +8,15 @@
         2. Encoder
 
 2. Installation
- - Installing-Happy-Hare
- - Creating-Base-Klipper-Config
-  + Config-Overview
- - Optional-Pause-Resume-Cancel-Macros
- - Special-Vendor-Notes
-  + ERCF v1.1
-  + ERCF v2.0
-  + Tradrack
-  + Other
+    1. Installing-Happy-Hare
+    2. Creating-Base-Klipper-Config
+        3. Config-Overview
+    3. Optional-Pause-Resume-Cancel-Macros
+    4. Special-Vendor-Notes
+        1. ERCF v1.1
+        2. ERCF v2.0
+        3. Tradrack
+        4. Other
 03-Essential-Configuration
   + Etc..
   + Toolhead-Loading-and-Unloading-Distances
