@@ -1,4 +1,4 @@
-1. Introduction  
+1. [Introduction](https://github.com/IRTrail/Happy-Hare/wiki)  
     1. Documentation  
         1. How-To-Get-Help  
         2. Organization  
